@@ -59,7 +59,7 @@ type Contexter interface {
 }
 ```
 
-### Example
+# Example
 ```go
 // Component.
 type Hello struct {
