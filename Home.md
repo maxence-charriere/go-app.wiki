@@ -1,16 +1,33 @@
-![app](https://github.com/murlokswarm/app/blob/master/resources/logo/mur_logo-alt2-gris-small.png)
+![app](https://github.com/murlokswarm/app/blob/master/assets/logo/mur_logo-alt2-gris-github.png)
 ===
 Package to build multiplatform apps with Go, HTML and CSS.
 
 # How it works?
-Murlok is built on these 2 notions: contexts and components.
+![app](https://github.com/murlokswarm/app/blob/master/assets/schema/compo-ctx.png)
 
-## Contexts
-[Contexts](https://godoc.org/github.com/murlokswarm/app#Contexter) are app parts that contains graphic elements. 
-Can be [windows](https://github.com/murlokswarm/app/wiki/Window),
-[menus](https://github.com/murlokswarm/app/wiki/App-Menu), 
-[dock](https://github.com/murlokswarm/app/wiki/Dock), etc... 
-They implement the interface app.Contexter that defines their available operations.
+## Component
+A [component](https://github.com/murlokswarm/app/wiki/Component) is a struct that represents a graphic element.
+It implements the [app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
+
+```go
+type Componer interface {
+	Render() string
+}
+
+```
+
+The Render method returns an HTML markup that describes the graphic interface.
+Components can be encapsulated to make complex UIs.
+They are displayed by being mounted into contexts.
+
+## Context
+A context is an application element which display a graphical user interface.
+It can be a [window](https://github.com/murlokswarm/app/wiki/Window),
+a [menu](https://github.com/murlokswarm/app/wiki/App-Menu), 
+a [dock](https://github.com/murlokswarm/app/wiki/Dock), etc...
+
+It implements the interface [app.Contexter](https://godoc.org/github.com/murlokswarm/app#Contexter)
+which defines their available interactions.
 
 ```go
 type Contexter interface {
@@ -42,19 +59,4 @@ type Contexter interface {
 }
 ```
 
-## Components
-[Components](https://github.com/murlokswarm/app/wiki/Component) are what you write to build graphic elements. It is a Go stucture that satisfy the 
-[app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
-It embeds HTML markup to describes a graphic element.
-It can also contains other components, and defines the view logic.
 
-```go 
-type Componer interface {
-	Render() string
-}
-```
-
-
-## How they interact?
-![app](https://github.com/murlokswarm/app/blob/master/resources/schema/compo-context.png)
-To be completed.
