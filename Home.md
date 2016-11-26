@@ -63,7 +63,7 @@ type Contexter interface {
 ```go
 // Component.
 type Hello struct {
-	Placeholder interface{}
+	Placeholder bool
 }
 
 func (h *Hello) Render() string {
