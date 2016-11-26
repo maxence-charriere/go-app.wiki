@@ -59,4 +59,32 @@ type Contexter interface {
 }
 ```
 
+## Example
+```go
+// Component.
+type Hello struct {
+	Placeholder interface{}
+}
+
+func (h *Hello) Render() string {
+	return `<div>Hello World</div>`
+}
+
+// Create a window and mounts the Hello Component.
+func main() {
+	app.OnLaunch = func() {
+		win := app.NewWindow(app.Window{
+			Title:          "Hello World",
+			Width:          1280,
+			Height:         720,
+		})
+
+		hello := &Hello{}
+		win.Mount(hello)
+	}
+
+	app.Run()
+}
+```
+
 
