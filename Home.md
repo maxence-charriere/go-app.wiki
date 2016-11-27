@@ -17,7 +17,9 @@ type Componer interface {
 ```
 
 The Render method returns an HTML markup that describes the graphic interface.
+
 Components can be encapsulated to make complex UIs.
+
 They are displayed by being mounted into contexts.
 
 ## Context
