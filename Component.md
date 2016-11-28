@@ -11,7 +11,7 @@ Represents a graphic element.
 6. [Mounter](#mounter)
 7. [Dismounter](#dismounter)
 
-<a name="howtoimpl"/>
+<a name="howtoimpl"></a>
 ## How to implement?
 A component must be implemented as a struct which sastisfies the
 [app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
@@ -53,7 +53,7 @@ func init() {
 }
 ```
 
-<a name="render"/>
+<a name="render"></a>
 ## Render
 Render method describes what to display.
 
@@ -108,7 +108,7 @@ The ```Names``` field is a slice of string which means that every elements in th
 Here we use **html** to escape HTML special characters in order to avoid code injection.
 **html** func should be always used when using a string inside the template.
 
-<a name="eventhandlers"/>
+<a name="eventhandlers"></a>
 ## Event handlers
 Sometime, there is a need to responds to some html events.
 Eg, detect and perform an action when an input value changes.
@@ -126,16 +126,18 @@ func (c *Component) Render() string {
 </div>
     `
 }
-```
 
-Then the Golang handler must be implemented.
-It have to be a component method.
-
-```go
 func (c *Component) OnInputChange(a app.ChangeArg) {
 	fmt.Println(a.Value)
 }
 ```
+
+Here, the ```onchange``` event is prefixed and its value is set to ```OnInputChange```.
+
+```html
+<input type="text" _onchange="OnInputChange" />
+```
+
 
 It can take a maximum of 1 argument. Usually one of these structs:
 - [app.ChangeArg](https://godoc.org/github.com/murlokswarm/app#ChangeArg) for **onchange** event.
@@ -163,7 +165,7 @@ It can take a maximum of 1 argument. Usually one of these structs:
     - ondrop
 - [app.WheelArg](https://godoc.org/github.com/murlokswarm/app#WheelArg) for **onmousewheel** event.
 
-<a name="updaterendering"/>
+<a name="updaterendering"></a>
 ## Update rendering
 When using text/template in Render, the apperance of the component will be different depending of the values of its fields.
 
@@ -195,7 +197,7 @@ func (h *Hello) OnInputChange(a app.ChangeArg) {
 Here, the ```Name``` field is modified when the input value changes.
 Calling [app.Render](https://godoc.org/github.com/murlokswarm/app#Render) triggers a re-rendering of the component.
 
-<a name="composition"/>
+<a name="composition"></a>
 ## Composition
 Components are good to represent parts of the UI. What if you need to represent a complex interface without put all the code into a big single component?
 Composition can address that.
@@ -267,7 +269,7 @@ app.RegisterComponent(&World{})
 The reason of this is to specify to the markup engine which component to instantiate when 
 it find its declaration inside the markup.
 
-<a name="mounter"/>
+<a name="mounter"></a>
 ## Mounter
 A component is defined as mounted when it appears for the first time into a context.
 
@@ -296,7 +298,7 @@ func (c *Component) OnMount() {
 
 OnMount will be called when the component is mounted.
 
-<a name="dismounter"/>
+<a name="dismounter"></a>
 ## Dismounter
 A component is defined as dismounted when it taken out of a context.
 
