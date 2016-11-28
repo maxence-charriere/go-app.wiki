@@ -3,10 +3,15 @@
 Represents a graphic element.
 
 ## Table of Contents
-1. [How to implement?](#How to implement?)
+1. [How to implement?](#howtoimpl)
 2. [Render](#render)
-3. [Third Example](#third-example)
+3. [Event handlers](#eventhandlers)
+4. [Update rendering](#updaterendering)
+5. [Composition](#composition)
+6. [Mounter](#mounter)
+7. [Dismounter](#dismounter)
 
+<a name="howtoimpl"/>
 ## How to implement?
 A component must be implemented as a struct which sastisfies the
 [app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
@@ -103,6 +108,7 @@ The ```Names``` field is a slice of string which means that every elements in th
 Here we use **html** to escape HTML special characters in order to avoid code injection.
 **html** func should be always used when using a string inside the template.
 
+<a name="eventhandlers"/>
 ## Event handlers
 Sometime, there is a need to responds to some html events.
 Eg, detect and perform an action when an input value changes.
@@ -157,6 +163,7 @@ It can take a maximum of 1 argument. Usually one of these structs:
     - ondrop
 - [app.WheelArg](https://godoc.org/github.com/murlokswarm/app#WheelArg) for **onmousewheel** event.
 
+<a name="updaterendering"/>
 ## Update rendering
 When using text/template in Render, the apperance of the component will be different depending of the values of its fields.
 
@@ -188,7 +195,7 @@ func (h *Hello) OnInputChange(a app.ChangeArg) {
 Here, the ```Name``` field is modified when the input value changes.
 Calling [app.Render](https://godoc.org/github.com/murlokswarm/app#Render) triggers a re-rendering of the component.
 
-
+<a name="composition"/>
 ## Composition
 Components are good to represent parts of the UI. What if you need to represent a complex interface without put all the code into a big single component?
 Composition can address that.
@@ -260,6 +267,7 @@ app.RegisterComponent(&World{})
 The reason of this is to specify to the markup engine which component to instantiate when 
 it find its declaration inside the markup.
 
+<a name="mounter"/>
 ## Mounter
 A component is defined as mounted when it appears for the first time into a context.
 
@@ -288,6 +296,7 @@ func (c *Component) OnMount() {
 
 OnMount will be called when the component is mounted.
 
+<a name="dismounter"/>
 ## Dismounter
 A component is defined as dismounted when it taken out of a context.
 
