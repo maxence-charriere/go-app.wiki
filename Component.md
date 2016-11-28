@@ -2,6 +2,11 @@
 
 Represents a graphic element.
 
+## Table of Contents
+1. [How to implement?](#How to implement?)
+2. [Render](#Render)
+3. [Third Example](#third-example)
+
 ## How to implement?
 A component must be implemented as a struct which sastisfies the
 [app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
@@ -43,6 +48,7 @@ func init() {
 }
 ```
 
+<a name="render"/>
 ## Render
 Render method describes what to display.
 
