@@ -126,10 +126,6 @@ func (c *Component) Render() string {
 </div>
     `
 }
-
-func (c *Component) OnInputChange(a app.ChangeArg) {
-	fmt.Println(a.Value)
-}
 ```
 
 Here, the ```onchange``` event is prefixed and its value is set to ```OnInputChange```.
@@ -138,8 +134,17 @@ Here, the ```onchange``` event is prefixed and its value is set to ```OnInputCha
 <input type="text" _onchange="OnInputChange" />
 ```
 
+```OnInputChange``` is implemented as a method of ```Component```
 
-It can take a maximum of 1 argument. Usually one of these structs:
+```go
+func (c *Component) OnInputChange(a app.ChangeArg) {
+	fmt.Println(a.Value)
+}
+```
+
+It will be called every time that the input value is changed.
+
+Event handlers can take a maximum of 1 argument. Usually one of these structs:
 - [app.ChangeArg](https://godoc.org/github.com/murlokswarm/app#ChangeArg) for **onchange** event.
 - [app.KeyboardArg](https://godoc.org/github.com/murlokswarm/app#KeyboardArg) for keyboard related events:
     - onkeydown
