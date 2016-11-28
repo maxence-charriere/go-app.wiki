@@ -4,7 +4,7 @@ Represents a graphic element.
 
 ## Table of Contents
 1. [How to implement?](#How to implement?)
-2. [Render](#Render)
+2. [Render](#render)
 3. [Third Example](#third-example)
 
 ## How to implement?
