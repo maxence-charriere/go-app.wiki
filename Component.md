@@ -49,6 +49,10 @@ Render method describes what to display.
 Can be standard HTML5.
 
 ```go
+type Component struct {
+	Field int
+}
+
 func (c *Component) Render() string {
 	return `<p>Hi, I'm a Murlok!</p>`
 }
@@ -147,9 +151,41 @@ It can take a maximum of 1 argument. Usually one of these structs:
     - ondrop
 - [app.WheelArg](https://godoc.org/github.com/murlokswarm/app#WheelArg) for **onmousewheel** event.
 
+## Update rendering
+When using text/template in Render, the apperance of the component will be different depending of the values of its fields.
+
+A component is rendered when it is mounted in a context. What if one of its field is modified after being mounted?
+
+```go
+type Hello struct {
+	Name string
+}
+
+func (h *Hello) Render() string {
+	return `
+<div>
+    <h1>
+        Hello, 
+        <span>{{html .Name}}</span>
+    </h1>
+    <input type="text" _onchange="OnInputChange" />
+</div>
+    `
+}
+
+func (h *Hello) OnInputChange(a app.ChangeArg) {
+	h.Name = a.Value
+	app.Render(h)
+}
+```
+
+Here, the ```Name``` field is modified when the input value changes.
+Calling [app.Render](https://godoc.org/github.com/murlokswarm/app#Render) triggers a re-rendering of the component.
+
+
 ## Composition
 Components are good to represent parts of the UI. What if you need to represent a complex interface without put all the code into a big single component?
-Composition can addresses that.
+Composition can address that.
 
 
 Here is a Hello World example composed with 2 components.
@@ -219,6 +255,57 @@ The reason of this is to specify to the markup engine which component to instant
 it find its declaration inside the markup.
 
 ## Mounter
+A component is defined as mounted when it appears for the first time into a context.
+
+Sometime, there is a need to perform some operation like a initialization or an [flux](https://github.com/murlokswarm/flux) store registration.
+These can be done by implementing the [app.Mounter](https://godoc.org/github.com/murlokswarm/app#Mounter) interface.
+
+```go
+type Mounter interface {
+    OnMount()
+}
+```
+
+```go
+type Component struct {
+	Name string
+}
+
+func (c *Component) Render() string {
+	return `<div>Hello, I'm {{html .Name}}</div>`
+}
+
+func (c *Component) OnMount() {
+	// Do some stuff.
+}
+```
+
+OnMount will be called when the component is mounted.
 
 ## Dismounter
+A component is defined as dismounted when it taken out of a context.
 
+You may want to perform some final operations when it happens.
+These can be done by implementing the [Dismounter](https://godoc.org/github.com/murlokswarm/app#Dismounter) interface.
+
+```go
+type Dismounter interface {
+    OnDismount()
+}
+```
+
+```go
+type Component struct {
+	Name string
+}
+
+func (c *Component) Render() string {
+	return `<div>Hello, I'm {{html .Name}}</div>`
+}
+
+func (c *Component) OnDismount() {
+	// Do some stuff.
+}
+```
+
+OnDismount will be called when the component is dismounted.
