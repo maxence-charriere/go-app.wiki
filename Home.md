@@ -2,10 +2,10 @@
 ===
 Package to build multiplatform apps with Go, HTML and CSS.
 
-# How it works?
+## How it works?
 ![app](https://github.com/murlokswarm/app/blob/master/assets/schema/compo-ctx.png)
 
-## Component
+### Component
 A [component](https://github.com/murlokswarm/app/wiki/Component) is a struct that represents a graphic element.
 It implements the [app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
 
@@ -22,7 +22,7 @@ Components can be encapsulated to make complex UIs.
 
 They are displayed by being mounted into contexts.
 
-## Context
+### Context
 A context is an application element which display a graphical user interface.
 It can be a [window](https://github.com/murlokswarm/app/wiki/Window),
 a [menu](https://github.com/murlokswarm/app/wiki/App-Menu), 
@@ -61,7 +61,7 @@ type Contexter interface {
 }
 ```
 
-# Example
+## Example
 ```go
 // Component.
 type Hello struct {
@@ -88,5 +88,3 @@ func main() {
 	app.Run()
 }
 ```
-
-
