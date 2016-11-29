@@ -114,10 +114,11 @@ func (m *MenuComponent) Render() string {
 func (m *MenuComponent) OnHelloClick() {
 	fmt.Println("Hello!")
 }
-
+ 
 ```
 
-Don't forget to prefix **onclick** with ```"_"``` event to target the component method.
+Don't forget to prefix **onclick** attribute with ```"_"``` 
+to target the ```func (m *MenuComponent) OnHelloClick()``` method.
 
 ```html
 <menuitem label="Hello!" _onclick="OnHelloClick" />
