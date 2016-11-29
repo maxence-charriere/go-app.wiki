@@ -102,7 +102,7 @@ func OnWindowResize(width float64, height float64) {
 <a name="bgcolor"></a>
 ## Background color
 Window UIs is based on a webview.
-Set the background color could be done with CSS, but the time to load the webview may result a white flash.
+Set the background color could be done with CSS, but the time to load the webview may result in a white flash.
 
 This is due to the window default background color which is white. In order to fix that, background color can be set in 
 [app.Window](https://godoc.org/github.com/murlokswarm/app#Window):

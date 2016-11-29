@@ -1,4 +1,4 @@
-![app](https://github.com/murlokswarm/app/blob/master/assets/logo/mur_logo-alt2-gris-github.png)
+![app](https://github.com/murlokswarm/app/wiki/assets/logo.png)
 ===
 Package to build multiplatform apps with Go, HTML and CSS.
 
