@@ -188,4 +188,4 @@ Here is the available [vibrancy values](https://godoc.org/github.com/murlokswarm
 - [app.VibeUltraDark](https://godoc.org/github.com/murlokswarm/app#Vibrancy)
 
 Set **Vibrancy** to another value than [app.VibeNone](https://godoc.org/github.com/murlokswarm/app#Vibrancy)
-will **override** the [window background color*](#bgcolor).
+will **override** the [window background color](#bgcolor).
