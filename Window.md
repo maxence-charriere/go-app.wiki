@@ -4,10 +4,11 @@ Context that displays a window.
 ## Table of Contents
 1. [How to use?](#howtouse)
 2. [Properties](#properties)
-3. [Context operations](#contextoperations)
-4. [Events](#events)
-5. [Background color](#bgcolor)
-5. [Vibrancy](#vibrancy) (MacOS)
+3. [Mount](#mount)
+4. [Context operations](#contextoperations)
+5. [Events](#events)
+6. [Background color](#bgcolor)
+7. [Vibrancy](#vibrancy) (MacOS)
 
 <a name="howtouse"></a>
 ## How to use?
@@ -62,12 +63,39 @@ type Window struct {
 }
 ```
 
+<a name="mount"></a>
+## Mount
+Mount mounts a component inside a window.
+Components **can include any standard HTML5 tags**.
+
+```go
+func main() {
+	app.OnLaunch = func() {
+		win := app.NewWindow(app.Window{
+			Title:          "Hello World",
+			Width:          1280,
+			Height:         720,
+			TitlebarHidden: true,
+		})
+
+		hello := &Hello{} // Creates a hello component.
+		win.Mount(hello)  // Mounts the hello component into the window context.
+	}
+
+	app.Run()
+}
+```
+
+See the [full example](https://github.com/murlokswarm/examples/blob/master/mac/hello/main.go) for Hello component implementation.
+
+
+![hello](https://github.com/murlokswarm/app/wiki/assets/hello.png)
+
 <a name="contextoperations"></a>
 ## Context operations
 
 Operation | MacOS | IOS | Android | Windows
 --- | :---: | :---: | :---: | :---:
-[Mount(c Componer)](https://godoc.org/github.com/murlokswarm/app#Contexter) | ✓ | | |
 [Position() (x float64, y float64)](https://godoc.org/github.com/murlokswarm/app#Contexter) | ✓ | | |
 [Move(x float64, y float64)](https://godoc.org/github.com/murlokswarm/app#Contexter) | ✓
 [Size() (width float64, height float64)](https://godoc.org/github.com/murlokswarm/app#Contexter) | ✓ | | |
@@ -91,6 +119,8 @@ func main() {
 			OnResize: OnWindowResize,
 		})
 	}
+
+    app.Run()
 }
 
 func OnWindowResize(width float64, height float64) {
@@ -116,6 +146,8 @@ func main() {
 			BackgroundColor: "#161616", // a dark grey color.
 		})
 	}
+
+    app.Run()
 }
 ```
 
@@ -136,6 +168,8 @@ func main() {
 			Vibrancy: app.VibeDark,
 		})
 	}
+
+    app.Run()
 }
 ```
 
