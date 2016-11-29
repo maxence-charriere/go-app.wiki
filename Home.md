@@ -20,7 +20,9 @@ The Render method returns an HTML markup that describes the graphic interface.
 
 Components can be encapsulated to make complex UIs.
 
-They are displayed by being mounted into contexts.
+They are **displayed** by being **mounted into contexts**.
+
+See [how to implement a component](https://github.com/murlokswarm/app/wiki/Component).
 
 ### Context
 A context is an application element which display a graphical user interface.
@@ -30,36 +32,6 @@ a [dock](https://github.com/murlokswarm/app/wiki/Dock), etc...
 
 It implements the interface [app.Contexter](https://godoc.org/github.com/murlokswarm/app#Contexter)
 which defines their available interactions.
-
-```go
-type Contexter interface {
-	// Mounts the component and renders it in the context.
-	Mount(c Componer)
-
-	// If applicable, returns the position of the context.
-	Position() (x float64, y float64)
-
-	// If applicable, moves the context.
-	Move(x float64, y float64)
-
-	// If applicable, returns the size of the context.
-	Size() (width float64, height float64)
-
-	// If applicable, resizes the context.
-	Resize(width float64, height float64)
-
-	// If applicable, set the icon targeted by path.
-	SetIcon(path string)
-
-	// If applicable, set the badge with v.
-	SetBadge(v interface{})
-
-	// If applicable, closes the context.
-	Close()
-
-    // ...
-}
-```
 
 ## Example
 ```go
