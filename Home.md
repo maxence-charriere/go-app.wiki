@@ -3,7 +3,7 @@
 Package to build multiplatform apps with Go, HTML and CSS.
 
 ## How it works?
-![app](https://github.com/murlokswarm/app/blob/master/assets/schema/compo-ctx.png)
+![app](https://github.com/murlokswarm/app/wiki/assets/compo-ctx.png)
 
 ### Component
 A [component](https://github.com/murlokswarm/app/wiki/Component) is a struct that represents a graphic element.
