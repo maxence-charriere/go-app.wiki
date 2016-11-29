@@ -1,1 +1,147 @@
-Application Menu
+# Application menu
+Context that displays a the application menu (MacOS)
+
+## Table of Contents
+1. [How to use?](#howtouse)
+2. [Mount](#mount)
+4. [Menu](#menu)
+5. [Menuitem](#menuitem)
+6. [Listen click event](#onclick)
+6. [Selector](#selector)
+
+<a name="howtouse"></a>
+## How to use?
+Unlike [windows](https://godoc.org/github.com/murlokswarm/app#Window), the app menu is already created within the app.
+It can be accessed by [app.Menu](https://godoc.org/github.com/murlokswarm/app#Menu).
+
+```go 
+func Menu() Contexter
+```
+
+```go 
+appMenu := app.Menu()
+```
+
+<a name="mount"></a>
+## Mount
+Mount mounts a component inside the menu.
+
+```go
+func main() {
+	app.OnLaunch = func() {
+        // Creates the AppMainMenu component.
+        appMenu := &AppMainMenu{} 
+
+        // Mounts the AppMainMenu component into the application menu context.
+        app.Menu().Mount(appMenu) 
+	}
+
+	app.Run()
+}
+```
+
+See the [full example](https://github.com/murlokswarm/examples/blob/master/mac/hello/menu.go) for **AppMainMenu** component implementation.
+
+**Menus** are **not implemented on the top of a webview**. They use **native** elements. Because of that,
+components to be mounted into a menu can only contain these tags:
+- **menu**
+- **menuitem**
+- **Components** composed only with **menu**s and **menuitem**s
+
+<a name="menu"></a>
+## Menu
+Represents a container of **menuitem**s.
+
+Attributes:
+- **label** - *string*
+
+```html
+<menu label="My menu"></menu>
+```
+
+**Menus** can have another **menu**s or **menuitem**s as children.
+```html
+<menu label="Menu">
+    <menu label="Sub menu">
+        <menuitem label="item" />
+    </menu>
+</menu>
+```
+
+<a name="menuitem"></a>
+## Menuitem
+Represents a menu item.
+
+Attributes:
+- **label** - *string*
+- **icon** - *path relative to [resources](https://github.com/murlokswarm/app/wiki/Resources) directory* - **.png** and **.jpg** supported
+- **shortcut** - *[key combinations](https://github.com/murlokswarm/app/wiki/Keyboard-Shortcut)*
+- **disabled** - *true | false*
+- **separator** - *true | false* - put a separator under the item
+- **onclick** - *component handler name*
+- **selector** - *[Apple selector](https://github.com/murlokswarm/app/wiki/Selector)*
+
+**Menuitems** must be declared **within** a **menu**. They **can't have children**.
+
+```html
+<menu label="Menu">
+    <menuitem label="Item"
+              icon="icon.png"
+              disabled="false"
+              separator="true" />
+</menu>
+```
+
+
+<a name="onclick"></a>
+## Listen click event
+
+Click events can be listened by setting a **onclick menuitem attribute**.
+
+```go
+type MenuComponent struct {
+	Field bool
+}
+
+func (m *MenuComponent) Render() string {
+	return `
+<menu label="Menu">
+    <menuitem label="Hello!" _onclick="OnHelloClick" />
+</menu>
+    `
+}
+
+func (m *MenuComponent) OnHelloClick() {
+	fmt.Println("Hello!")
+}
+
+```
+
+Don't forget to prefix **onclick** with ```"_"``` event to target the component method.
+
+```html
+<menuitem label="Hello!" _onclick="OnHelloClick" />
+```
+
+<a name="selector"></a>
+## Selector
+On Apple devices, the **selector** attribute can call some native behaviors.
+Here is an example of a menuitem that closes the current window:
+
+```go
+type MenuComponent struct {
+	Field bool
+}
+
+func (m *MenuComponent) Render() string {
+	return `
+<menu label="Menu">
+    <menuitem label="Close" selector="performClose:" shortcut="meta+w" />
+</menu>
+    `
+}
+```
+
+Note that setting **selector overrides onclick**.
+
+[List of commonly used selectors](https://github.com/murlokswarm/app/wiki/Selector).

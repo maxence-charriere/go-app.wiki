@@ -12,7 +12,7 @@ Context that displays a window.
 
 <a name="howtouse"></a>
 ## How to use?
-Windows are creates by calling [app.NewWindow](https://godoc.org/github.com/murlokswarm/app#NewWindow).
+Windows are created by calling [app.NewWindow](https://godoc.org/github.com/murlokswarm/app#NewWindow).
 ```go 
 func NewWindow(w Window) (ctx Contexter)
 ```
@@ -25,8 +25,6 @@ win := app.NewWindow(app.Window{
 		Height: 720,
 	})
 ```
-
-
 
 [app.NewWindow](https://godoc.org/github.com/murlokswarm/app#NewWindow) take an 
 [app.Window](https://godoc.org/github.com/murlokswarm/app#Window) struct as parameter, which embeds the properties of the window.
@@ -86,7 +84,7 @@ func main() {
 }
 ```
 
-See the [full example](https://github.com/murlokswarm/examples/blob/master/mac/hello/main.go) for Hello component implementation.
+See the [full example](https://github.com/murlokswarm/examples/blob/master/mac/hello/hello.go) for Hello component implementation.
 
 
 ![hello](https://github.com/murlokswarm/app/wiki/assets/hello.png)
