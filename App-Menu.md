@@ -40,6 +40,8 @@ func main() {
 }
 ```
 
+![hello](https://github.com/murlokswarm/app/wiki/assets/appmenu.png)
+
 See the [full example](https://github.com/murlokswarm/examples/blob/master/mac/hello/menu.go) for **AppMainMenu** component implementation.
 
 **Menus** are **not implemented on the top of a webview**. They use **native** elements. Because of that,
