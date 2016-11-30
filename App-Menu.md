@@ -7,7 +7,8 @@ Context that displays a the application menu (MacOS)
 4. [Menu](#menu)
 5. [Menuitem](#menuitem)
 6. [Listen click event](#onclick)
-6. [Selector](#selector)
+7. [Selector](#selector)
+8. [Shortcut](#shortcut)
 
 <a name="howtouse"></a>
 ## How to use?
@@ -94,7 +95,6 @@ Attributes:
 </menu>
 ```
 
-
 <a name="onclick"></a>
 ## Listen click event
 
@@ -148,3 +148,26 @@ func (m *MenuComponent) Render() string {
 Note that setting **selector overrides onclick**.
 
 [List of commonly used selectors](https://github.com/murlokswarm/app/wiki/Selector).
+
+<a name="shortcut"></a>
+## Shortcut
+Shortcuts can be set by the **shortcut** attribute.
+The value must be a concatenation of keys separated by a ```"+"```.
+
+```html
+<menuitem label="Close" selector="performClose:" shortcut="meta+w" />
+```
+
+Key modifiers:
+- **meta** - *command or windows key*
+- **ctrl** - *control key*
+- **alt** - *alt key*
+- **shift** -  *shift key*
+- **fn** - *function key*
+
+Examples:
+- ```meta+c```
+- ```meta+v```
+- ```meta+shift+z```
+- ```ctrl+c```
+- ```ctrl+v```
