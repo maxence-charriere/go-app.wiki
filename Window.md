@@ -84,7 +84,7 @@ func main() {
 }
 ```
 
-See the [full example](https://github.com/murlokswarm/examples/blob/master/mac/hello/hello.go) for Hello component implementation.
+See the [Hello component implementation](https://github.com/murlokswarm/examples/blob/master/mac/hello/hello.go).
 
 
 ![hello](https://github.com/murlokswarm/app/wiki/assets/hello.png)

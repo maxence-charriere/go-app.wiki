@@ -43,7 +43,7 @@ func main() {
 
 ![hello](https://github.com/murlokswarm/app/wiki/assets/appmenu.png)
 
-See the [full example](https://github.com/murlokswarm/examples/blob/master/mac/hello/menu.go) for **AppMainMenu** component implementation.
+See the [AppMainMenu component implementation](https://github.com/murlokswarm/examples/blob/master/mac/hello/menu.go).
 
 **Menus** are **not implemented on the top of a webview**. They use **native** elements. Because of that,
 components to be mounted into a menu can only contain these tags:
