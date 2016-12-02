@@ -37,7 +37,6 @@ which defines their available interactions.
 ```go
 // Component.
 type Hello struct {
-	Placeholder bool
 }
 
 func (h *Hello) Render() string {

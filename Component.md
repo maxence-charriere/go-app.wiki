@@ -25,7 +25,6 @@ type Componer interface {
 
 ```go
 type Component struct {
-	Field int
 }
 
 func (c *Component) Render() string {
@@ -39,9 +38,7 @@ func (c *Component) Render() string {
 
 Implementation should follow these rules:
 - Must be **exported** (not private).
-- **Struct must contain** at least **one field**
-(Go uses the same memory address for all instances of a struct without field, which false the internal component register).
-- **Methods** must be implemented as **pointer methods**.
+- **Components** should be passed by reference (not by value).
 - **One tag** at the **root** level.
 - **HTML tags** must be in **lowercase**.
 
@@ -61,7 +58,6 @@ Can be standard HTML5.
 
 ```go
 type Component struct {
-	Field int
 }
 
 func (c *Component) Render() string {
@@ -116,7 +112,6 @@ This can be done by prefixing a HTML attribute event by ```"_"```.
 
 ```go
 type Component struct {
-	Field int
 }
 
 func (c *Component) Render() string {

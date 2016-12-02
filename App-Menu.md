@@ -102,7 +102,6 @@ Click events can be listened by setting a **onclick menuitem attribute**.
 
 ```go
 type MenuComponent struct {
-	Field bool
 }
 
 func (m *MenuComponent) Render() string {
@@ -133,7 +132,6 @@ Here is an example of a menuitem that closes the current window:
 
 ```go
 type MenuComponent struct {
-	Field bool
 }
 
 func (m *MenuComponent) Render() string {
