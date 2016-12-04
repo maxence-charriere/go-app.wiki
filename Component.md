@@ -38,7 +38,7 @@ func (c *Component) Render() string {
 
 Implementation should follow these rules:
 - Must be **exported** (not private).
-- **Components** should be passed by reference (not by value).
+- **Methods** have to be implemented on a pointer type.
 - **One tag** at the **root** level.
 - **HTML tags** must be in **lowercase**.
 
