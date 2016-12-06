@@ -9,6 +9,7 @@ menu := app.NewContextMenu()
 menu.Mount(&AppMainMenu{})
 ```
 See the [AppMainMenu component implementation](https://github.com/murlokswarm/examples/blob/master/mac/hello/menu.go).
+
 ![image](https://github.com/murlokswarm/app/wiki/assets/ctx-menu.png)
 
 ## More
