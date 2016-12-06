@@ -1,5 +1,5 @@
 # Window
-Context that displays a window. 
+Displays a window. 
 
 ## Table of Contents
 1. [How to use?](#howtouse)
@@ -12,26 +12,32 @@ Context that displays a window.
 
 <a name="howtouse"></a>
 ## How to use?
-Windows are created by calling [app.NewWindow](https://godoc.org/github.com/murlokswarm/app#NewWindow).
-```go 
-func NewWindow(w Window) (ctx Contexter)
-```
-
-Here is how to create a window with a size of 1280x720:
-
 ```go
-win := app.NewWindow(app.Window{
-		Width:  1280,
-		Height: 720,
-	})
-```
+func main() {
+	app.OnLaunch = func() {
+		// Creates a window of size 1280x720.
+		win := app.NewWindow(app.Window{
+			Title:          "Hello World",
+			Width:          1280,
+			Height:         720,
+			TitlebarHidden: true,
+		})
 
-[app.NewWindow](https://godoc.org/github.com/murlokswarm/app#NewWindow) take an 
-[app.Window](https://godoc.org/github.com/murlokswarm/app#Window) struct as parameter, which embeds the properties of the window.
+		hello := &Hello{} // Creates a hello component.
+		win.Mount(hello)  // Mounts the hello component into the window context.
+	}
+
+	app.Run()
+}
+```
+See the [Hello component implementation](https://github.com/murlokswarm/examples/blob/master/mac/hello/hello.go).
+
+![hello](https://github.com/murlokswarm/app/wiki/assets/hello.png)
 
 <a name="properties"></a>
 ## Properties
-
+[app.NewWindow](https://godoc.org/github.com/murlokswarm/app#NewWindow) take an 
+[app.Window](https://godoc.org/github.com/murlokswarm/app#Window) struct as parameter, which embeds the properties of the window.
 ```go
 type Window struct {
 	Title           string
@@ -60,34 +66,6 @@ type Window struct {
 	OnClose          func() bool
 }
 ```
-
-<a name="mount"></a>
-## Mount
-Mount mounts a component inside a window.
-Components **can include any standard HTML5 tags**.
-
-```go
-func main() {
-	app.OnLaunch = func() {
-		win := app.NewWindow(app.Window{
-			Title:          "Hello World",
-			Width:          1280,
-			Height:         720,
-			TitlebarHidden: true,
-		})
-
-		hello := &Hello{} // Creates a hello component.
-		win.Mount(hello)  // Mounts the hello component into the window context.
-	}
-
-	app.Run()
-}
-```
-
-See the [Hello component implementation](https://github.com/murlokswarm/examples/blob/master/mac/hello/hello.go).
-
-
-![hello](https://github.com/murlokswarm/app/wiki/assets/hello.png)
 
 <a name="contextoperations"></a>
 ## Context operations
