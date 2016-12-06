@@ -8,29 +8,24 @@ Package to build multiplatform apps with Go, HTML and CSS.
 ### Component
 A [component](https://github.com/murlokswarm/app/wiki/Component) is a struct that represents a graphic element.
 It implements the [app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
-
 ```go
 type Componer interface {
 	Render() string
 }
-
 ```
 
 The Render method returns an HTML markup that describes the graphic interface.
-
-Components can be encapsulated to make complex UIs.
-
-They are **displayed** by being **mounted into contexts**.
+**Components** are **displayed** by being **mounted into contexts**.
 
 See [how to implement a component](https://github.com/murlokswarm/app/wiki/Component).
 
 ### Context
-A context is an application element which display a graphical user interface.
-It can be a [window](https://github.com/murlokswarm/app/wiki/Window),
+Contexts are application elements which display graphical user interface.
+They can be a [window](https://github.com/murlokswarm/app/wiki/Window),
 a [menu](https://github.com/murlokswarm/app/wiki/App-Menu), 
 a [dock](https://github.com/murlokswarm/app/wiki/Dock), etc...
 
-It implements the interface [app.Contexter](https://godoc.org/github.com/murlokswarm/app#Contexter)
+They implement the interface [app.Contexter](https://godoc.org/github.com/murlokswarm/app#Contexter)
 which defines their available interactions.
 
 ## Example
