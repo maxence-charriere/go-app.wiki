@@ -300,7 +300,7 @@ OnMount will be called when the component is mounted.
 
 <a name="dismounter"></a>
 ## Dismounter
-A component is defined as dismounted when it taken out of a context.
+A component is defined as dismounted when it is taken out of a context.
 
 You may want to perform some final operations when it happens.
 These can be done by implementing the [Dismounter](https://godoc.org/github.com/murlokswarm/app#Dismounter) interface.

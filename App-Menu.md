@@ -9,6 +9,7 @@ Context that displays a the application menu (MacOS)
 5. [Listen click event](#onclick)
 6. [Selector](#selector)
 7. [Shortcut](#shortcut)
+8. [MacOS commonly used menu](#macos-menus)
 
 <a name="howtouse"></a>
 ## How to use?
@@ -157,3 +158,48 @@ Examples:
 - ```meta+shift+z```
 - ```ctrl+c```
 - ```ctrl+v```
+
+<a name="macos-menus"></a>
+## MacOS commonly used menu
+### App main menu
+Label | Selector | Shortcut
+--- | --- | ---
+About | orderFrontStandardAboutPanel: |
+Preferences… | | cmd+,
+Hide | hide: | cmd+h
+Hide Others | hideOtherApplications: | cmd+alt+h
+Show All | unhideAllApplications: |
+Quit | terminate: | cmd+q
+
+### File menu
+Name | Selector | Shortcut
+--- | --- | ---
+New |  | cmd+n
+Open… | | cmd+o
+Save… |  | cmd+s
+Save As… |  | cmd+shift+s
+Print… | print: | cmd+p
+
+### Edit menu
+Name | Selector | Shortcut
+--- | --- | ---
+Undo | undo: | cmd+z
+Redo | redo: | cmd+shift+z
+Cut | cut: | cmd+x
+Copy | copy: | cmd+c
+Paste | paste: | cmd+v
+Paste and Match Style | pasteAsPlainText: | shift+alt+cmd+v
+Delete | delete: |
+Select All | selectAll: | cmd+a 
+
+### Window menu
+Name | Selector | Shortcut
+--- | --- | ---
+Minimize | performMiniaturize: | cmd+m
+Zoom | performZoom: | 
+Bring All to Front | arrangeInFront: |
+
+### Help menu
+Name | Selector | Shortcut
+--- | --- | ---
+Help | showHelp: | cmd+m
