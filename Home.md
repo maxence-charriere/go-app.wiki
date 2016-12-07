@@ -123,7 +123,7 @@ app.Resources().Path()                   // The path of the resources dir.
 app.Resources().Join("css", "hello.css") // Will append the args to the resources dir.
                                          //   -> [your package]/resources/css/hello.css
 ```
-The reason of this is that when ```go build``` is called within the package in development, 
+The reason of this is when ```go build``` is called within the package in development, 
 executable and **resources** directory will be in the same location.
 ```
 [your package]/[exec]
