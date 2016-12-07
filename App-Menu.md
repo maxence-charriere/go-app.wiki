@@ -1,5 +1,5 @@
 # Application menu
-Context that displays a the application menu (MacOS)
+Context that displays the application menu (MacOS)
 
 ## Table of Contents
 1. [How to use?](#howtouse)
