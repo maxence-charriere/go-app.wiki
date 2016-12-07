@@ -136,8 +136,8 @@ It is the case on MacOS:
 [app name].app/Contents/MacOS/[exec] # The exec location.
 [app name].app/Contents/Resources    # The resources location.
 ```
-```app.Resources()``` allows to deal with the location of the resources 
-directory without you getting worries of its current location.
+```app.Resources()``` allows to deal with the location of the **resources** 
+directory without you getting worries of its location.
 
 <a name="css"></a>
 ### CSS
