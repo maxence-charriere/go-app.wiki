@@ -44,7 +44,7 @@ See [how to implement a component](https://github.com/murlokswarm/app/wiki/Compo
 ### Contexts
 Contexts are application elements which display graphical user interface.
 They can be a [window](https://github.com/murlokswarm/app/wiki/Window),
-a [menu](https://github.com/murlokswarm/app/wiki/App-Menu), 
+a [menu](https://github.com/murlokswarm/app/wiki/Menu-Bar), 
 a [dock](https://github.com/murlokswarm/app/wiki/Dock), etc...
 
 They implement the interface [app.Contexter](https://godoc.org/github.com/murlokswarm/app#Contexter)

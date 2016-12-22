@@ -18,4 +18,4 @@ See the [AppMainMenu component implementation](https://github.com/murlokswarm/ex
 
 ## More
 **Contexts menus** follow the same rules that apply to the 
-[applicaton menu](https://github.com/murlokswarm/app/wiki/App-Menu).
+[applicaton menu](https://github.com/murlokswarm/app/wiki/Menu-Bar).

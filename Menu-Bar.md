@@ -1,4 +1,4 @@
-# Application menu
+# Menu Bar
 Context that displays the application menu (MacOS)
 
 ## Table of Contents
@@ -13,8 +13,8 @@ Context that displays the application menu (MacOS)
 
 <a name="howtouse"></a>
 ## How to use?
-Unlike [windows](https://godoc.org/github.com/murlokswarm/app#Window), the app menu is already created within the app.
-It can be accessed by [app.Menu](https://godoc.org/github.com/murlokswarm/app#Menu).
+Unlike [windows](https://godoc.org/github.com/murlokswarm/app#Window), the menu bar is already created within the app.
+It can be accessed by [app.MenuBar](https://godoc.org/github.com/murlokswarm/app#Menu).
 ```go
 func main() {
 	app.OnLaunch = func() {
@@ -22,7 +22,7 @@ func main() {
         appMenu := &AppMainMenu{} 
 
         // Mounts the AppMainMenu component into the application menu.
-        app.Menu().Mount(appMenu) 
+        app.MenuBar().Mount(appMenu) 
 	}
 
 	app.Run()
