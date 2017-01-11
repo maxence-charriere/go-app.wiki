@@ -9,12 +9,11 @@ Package to build multiplatform apps with Go, HTML and CSS.
 	- [Contexts](#ctx)
 	- [Example](#example)
 2. [Package structure](#package)
-3. [Resources](#resources)
-	- [In HTML markup](#reshtml)
-	- [In Go code](#resgo)
 	- [CSS](#css)
 	- [Sass](#sass)
 	- [Javascript](#js)
+3. [Storage](#storage)
+	- [Resources in Markup](#resmark)
 4. [Packagers](#pack)
 
 <a name="howto"></a>
@@ -83,61 +82,13 @@ func main() {
 Packages creating executables should have this structure:
 ```
 package/            # Your package.
-    resources/      # Root for resources.
+    resources/      # Root for resources. Should contain only files related to app functionment.
         css/        # All the .css files.
         scss/       # All the .scss files (optional).
         js/         # All the .js files (optional).
     main.go         # Your main.
     *.go            # Other .go files.
 ```
-
-<a name="resources"></a>
-## Resources
-All app resources, css, images, etc... should be located into the **resources** directory.
-
-<a name="reshtml"></a>
-### In HTML markup
-Filenames are **relative** to the **resources** directory.
-```go
-type ProfilePicture struct {
-}
-
-func (p *ProfilePicture) Render() string {
-    return `
-<div>
-    <img src="profile-pictures/myimage.png" />
-</div>
-    `
-}
-```
-**myimage.png** location would be
-```[your package]/resources/profile-pictures/myimage.png```
-
-<a name="resgo"></a>
-### In Go code
-Unlike in HTML, **resources** directory is not the root directory by default.
-It should be accessed by [app.Resources](https://godoc.org/github.com/murlokswarm/app#Resources).
-```go
-app.Resources()                          // The resources dir.
-app.Resources().Path()                   // The path of the resources dir.
-app.Resources().Join("css", "hello.css") // Will append the args to the resources dir.
-                                         //   -> [your package]/resources/css/hello.css
-```
-The reason of this is when ```go build``` is called within the package in development, 
-executable and **resources** directory will be in the same location.
-```
-[your package]/[exec]
-[your package]/resources
-```
-
-When an app will be packaged, the **resources** directory might be in another location.
-It is the case on MacOS:
-```
-[app name].app/Contents/MacOS/[exec] # The exec location.
-[app name].app/Contents/Resources    # The resources location.
-```
-```app.Resources()``` allows to deal with the location of the **resources** 
-directory without you getting worries of its location.
 
 <a name="css"></a>
 ### CSS
@@ -167,6 +118,56 @@ eg [windows](https://github.com/murlokswarm/app/wiki/Window).
 
 Javascript should not be used. Nevertheless, it is allowed in case there is a
 problem that this framework could not solve yet.
+
+
+<a name="storage"></a>
+## Storage
+Storage represents the interface to get the directories that an app could interact with.
+```go
+func Storage() Storer
+
+
+type Storer interface {
+	// Resources returns resources directory filename.
+	// Represents the root location where files related to the operation of
+	// the app should be located.
+	Resources() string
+
+	// CSS returns the location where the .css files should be located.
+	CSS() string
+
+	// JS returns the location where the .js files should be located.
+	JS() string
+
+	// Storage returns the root location where common files should be stored.
+	// eg db, cache, downloaded content.
+	Default() string
+}
+```
+Example
+```go
+// Get the default storage directory name.
+app.Storage().Default()
+```
+
+<a name="resmark"></a>
+### Resources in Markup
+Filenames are **relative** to the **resources** directory.
+```go
+type ProfilePicture struct {
+}
+
+func (p *ProfilePicture) Render() string {
+    return `
+<div>
+    <img src="profile-pictures/myimage.png" />
+</div>
+    `
+}
+```
+**myimage.png** location would be
+```[your package]/resources/profile-pictures/myimage.png```
+
 
 <a name="pack"></a>
 ## Packagers
