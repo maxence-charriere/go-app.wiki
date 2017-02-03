@@ -271,9 +271,10 @@ it find its declaration inside the markup.
 
 <a name="mounter"></a>
 ## Mounter
-A component is defined as mounted when it appears for the first time into a context.
+A component is defined as **mounted** when **it appears for the first time into a context**.
 
-Sometime, there is a need to perform some operation like a initialization or an [flux](https://github.com/murlokswarm/flux) store registration.
+Sometime, there is a need to perform some operation like a initialization or a
+ [flux](https://github.com/murlokswarm/flux) store registration.
 These can be done by implementing the [app.Mounter](https://godoc.org/github.com/murlokswarm/app#Mounter) interface.
 
 ```go
@@ -295,8 +296,58 @@ func (c *Component) OnMount() {
 	// Do some stuff.
 }
 ```
+OnMount is called when the component is mounted.
 
-OnMount will be called when the component is mounted.
+Here is another example that shows when OnMount is called:
+```go
+type Foo struct {
+    DisplayBar bool
+}
+
+(c *Foo) OnMount() {
+    fmt.Println("Foo is mounted")
+}
+
+(c *Foo) Render() string {
+    return `
+<div>
+    {{if . DisplayBar}}
+    <Bar />
+    {{else}}
+    <p>Bar</p>
+    {{end}}
+</div>
+    `
+}
+
+type Bar struct {
+}
+
+(c *Bar) OnMount() {
+    fmt.Println("Bar is mounted")
+}
+
+(c *Bar) Render() string {
+    return `<p>Bar</p>`
+}
+```
+```go
+foo := &Foo{}
+win := app.NewWindow(app.Window{
+			Title:          "Foo",
+			Width:          1280,
+			Height:         720,
+		})
+
+win.Mount(foo)          // foo.OnMount is called.
+                        //      -> Because foo.DisplayBar is false, no bar component
+                        //         is present or mounted at this point.
+foo.DisplayBar = true   // Modification of foo.
+app.Render(foo)         // Rendering of foo. 
+                        //      -> a new sub component of type Bar appears.
+                        //      -> Bar is mounted.
+                        //      -> Bar.OnMount is called.
+```
 
 <a name="dismounter"></a>
 ## Dismounter
