@@ -96,7 +96,7 @@ type MenuComponent struct {
 func (m *MenuComponent) Render() string {
 	return `
 <menu label="Menu">
-    <menuitem label="Hello!" _onclick="OnHelloClick" />
+    <menuitem label="Hello!" onclick="OnHelloClick" />
 </menu>
     `
 }
@@ -106,12 +106,8 @@ func (m *MenuComponent) OnHelloClick() {
 }
  
 ```
-
-Don't forget to prefix **onclick** attribute with ```"_"``` 
-to target the ```func (m *MenuComponent) OnHelloClick()``` method.
-
 ```html
-<menuitem label="Hello!" _onclick="OnHelloClick" />
+<menuitem label="Hello!" onclick="OnHelloClick" />
 ```
 
 <a name="selector"></a>

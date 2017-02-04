@@ -106,9 +106,10 @@ Here we use **html** to escape HTML special characters in order to avoid code in
 
 <a name="eventhandlers"></a>
 ## Event handlers
-Sometime, there is a need to responds to some html events.
+Sometime, there is a need to responds to some HTML events.
 Eg, detect and perform an action when an input value changes.
-This can be done by prefixing a HTML attribute event by ```"_"```.
+This can be done by setting the value of a HTML event by the name of a 
+component method.
 
 ```go
 type Component struct {
@@ -117,16 +118,16 @@ type Component struct {
 func (c *Component) Render() string {
 	return `
 <div>
-    <input type="text" _onchange="OnInputChange" />
+    <input type="text" onchange="OnInputChange" />
 </div>
     `
 }
 ```
 
-Here, the ```onchange``` event is prefixed and its value is set to ```OnInputChange```.
+Here, the standard ```onchange``` event is set with the value ```OnInputChange```.
 
 ```html
-<input type="text" _onchange="OnInputChange" />
+<input type="text" onchange="OnInputChange" />
 ```
 
 ```OnInputChange``` is implemented as a method of ```Component```
@@ -183,7 +184,7 @@ func (h *Hello) Render() string {
         Hello, 
         <span>{{html .Name}}</span>
     </h1>
-    <input type="text" _onchange="OnInputChange" />
+    <input type="text" onchange="OnInputChange" />
 </div>
     `
 }
