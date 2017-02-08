@@ -198,4 +198,4 @@ Bring All to Front | arrangeInFront: |
 ### Help menu
 Name | Selector | Shortcut
 --- | --- | ---
-Help | showHelp: | meta+m
+Help | showHelp: |
