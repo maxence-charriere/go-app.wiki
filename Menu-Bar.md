@@ -194,6 +194,7 @@ Name | Selector | Shortcut
 Minimize | performMiniaturize: | meta+m
 Zoom | performZoom: | 
 Bring All to Front | arrangeInFront: |
+Close | performClose: | meta+w
 
 ### Help menu
 Name | Selector | Shortcut
