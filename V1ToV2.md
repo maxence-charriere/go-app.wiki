@@ -59,7 +59,7 @@ Changes related to components:
   **menuitem** and **component** tags:
 
 v1 (XML tag) | v2 (HTML5 tag)
-- | -
+-- | --
 ```<Component />``` | ```<Component>```
 ```<br />``` | ```<br>```
 ```<img />``` | ```<img>```
@@ -79,7 +79,7 @@ v1 (XML tag) | v2 (HTML5 tag)
 - Interface changes:
     
 interface (v1) | mehod (v1) | interface (v2) | method (v2)
-- | - | - | -
+-- | -- | -- | --
 Hrefer | ```OnHref(URL *url.URL)``` | Navigable | ```OnNavigate(u *url.URL)```
 TemplateFuncMapper | ```FuncMaps() template.FuncMap``` | ComponentWithExtendedRender | ```Funcs() map[string]interface{}```
 
@@ -121,8 +121,9 @@ Changes related to the app API:
     ```
 
 - Functions changes:
+
 app (v1) | app (v2)
-- | -
+--| --
 ```func Resources() string``` | ```Resources(path ...string) string```
 ```func Storage() string``` | ```Storage(path ...string) string ```
 ```func MenuBar() (menu Contexter, ok bool)``` | ```func MenuBar() Menu```
@@ -146,7 +147,7 @@ app (v1) | app (v2)
 - ```app.Window``` becomes ```app.WindowConfig```
 
     app.Window fields (v1) | app.WindowConfig fields (v2)
-    - | -
+    --| --
     ```Vibrancy``` | ```Mac.BackgroundVibrancy```
     ```Borderless``` | removed
 
@@ -163,7 +164,7 @@ app (v1) | app (v2)
 - Method signatures return errors:
 
 Docker (v1) | DockTile (v2)
-- | -
+-- | --
 ```SetIcon(imageName string)``` | ```SetIcon(name string) error```
 ```SetBadge(v interface{})``` | ```SetBadge(v interface{}) error```
 
@@ -175,7 +176,7 @@ Docker (v1) | DockTile (v2)
 - ```app.FilePicker``` becomes ```app.FilePanelConfig```
 
 app.FilePicker fields (v1) | app.FilePanelConfig fields (v2)
-- | -
+-- | --
 ```NoDir``` | ```IgnoreDirectories```
 ```NoFile``` | ```IgnoreFiles```
 ```OnPick``` | ```OnSelect```
