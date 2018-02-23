@@ -12,22 +12,23 @@ Represents a graphic element.
 7. [Dismounter](#dismounter)
 
 <a name="howtoimpl"></a>
+
 ## How to implement?
 A component must be implemented as a struct which sastisfies the
-[app.Componer](https://godoc.org/github.com/murlokswarm/app#Componer) interface.
+[app.Component](https://godoc.org/github.com/murlokswarm/app#Component) interface.
 
 ```go
-type Componer interface {
+type Component interface {
     Render() string
 }
 ```
 
 
 ```go
-type Component struct {
+type MyComponent struct {
 }
 
-func (c *Component) Render() string {
+func (c *MyComponent) Render() string {
 	return `
 <div>
     <!-- Other HTML markup -->
@@ -40,13 +41,12 @@ Implementation should follow these rules:
 - Must be **exported** (not private).
 - **Methods** have to be implemented on a pointer type.
 - **One tag** at the **root** level.
-- **HTML tags** must be in **lowercase**.
 
-Once the component get its implementation, it must be [registered](https://godoc.org/github.com/murlokswarm/app#RegisterComponent).
+Once the component get its implementation, it must be [imported](https://godoc.org/github.com/murlokswarm/app#Import).
 
 ```go
 func init() {
-	app.RegisterComponent(&Component{})
+	app.Import(&MyComponent{})
 }
 ```
 
@@ -54,26 +54,26 @@ func init() {
 ## Render
 Render method describes what to display.
 
-Can be standard HTML5.
+Must be standard HTML5.
 
 ```go
-type Component struct {
+type MyComponent struct {
 }
 
-func (c *Component) Render() string {
-	return `<p>Hi, I'm a Murlok!</p>`
+func (c *MyComponent) Render() string {
+	return `<p>Hi, I'm a Go app!</p>`
 }
 ```
 
 Can be templated following the rules of [text/template](https://golang.org/pkg/text/template).
 
 ```go
-type Component struct {
+type MyComponent struct {
 	Field int
 	Names []string
 }
 
-func (c *Component) Render() string {
+func (c *MyComponent) Render() string {
 	return `
 <div>
     My field is equal to {{.Field}}
@@ -82,27 +82,13 @@ func (c *Component) Render() string {
 
     <ul>
         {{range .Names}}
-            <li>{{html .}}</li>
+            <li>{{.}}</li>
         {{end}}
     </ul>
 </div>
     `
 }
 ```
-
-Note the use of **html** func inside the ```li``` markup. 
-
-```html
-<ul>
-    {{range .Names}}
-        <li>{{html .}}</li>
-    {{end}}
-</ul>
-```
-
-The ```Names``` field is a slice of string which means that every elements in the range statement are a **string**.
-Here we use **html** to escape HTML special characters in order to avoid code injection.
-**html** func should be always used when using a string inside the template.
 
 <a name="eventhandlers"></a>
 ## Event handlers
@@ -112,13 +98,13 @@ This can be done by setting the value of a HTML event by the name of a
 component method.
 
 ```go
-type Component struct {
+type MyComponent struct {
 }
 
-func (c *Component) Render() string {
+func (c *MyComponent) Render() string {
 	return `
 <div>
-    <input type="text" onchange="OnInputChange" />
+    <input type="text" onchange="OnInputChange">
 </div>
     `
 }
@@ -127,26 +113,26 @@ func (c *Component) Render() string {
 Here, the standard ```onchange``` event is set with the value ```OnInputChange```.
 
 ```html
-<input type="text" onchange="OnInputChange" />
+<input type="text" onchange="OnInputChange">
 ```
 
-```OnInputChange``` is implemented as a method of ```Component```
+```OnInputChange``` is implemented as a method of ```MyComponent```
 
 ```go
-func (c *Component) OnInputChange(a app.ChangeArg) {
-	fmt.Println(a.Value)
+func (c *MyComponent) OnInputChange(v string) {
+	fmt.Println(v)
 }
 ```
 
 It will be called every time that the input value is changed.
 
-Event handlers can take a maximum of 1 argument. Usually one of these structs:
-- [app.ChangeArg](https://godoc.org/github.com/murlokswarm/app#ChangeArg) for **onchange** event.
-- [app.KeyboardArg](https://godoc.org/github.com/murlokswarm/app#KeyboardArg) for keyboard related events:
+Event handlers can take a maximum of 1 argument. Usually one of these:
+- ```string``` for **onchange** event.
+- [app.KeyboardEvent](https://godoc.org/github.com/murlokswarm/app#KeyboardEvent) for keyboard related events:
     - onkeydown
     - onkeypress
     - onkeyup
-- [app.MouseArg](https://godoc.org/github.com/murlokswarm/app#MouseArg) for mouse related events:
+- [app.MouseEvent](https://godoc.org/github.com/murlokswarm/app#MouseEvent) for mouse related events:
     - onclick 
     - oncontextmenu 
     - ondblclick 
@@ -164,13 +150,12 @@ Event handlers can take a maximum of 1 argument. Usually one of these structs:
     - ondragover 
     - ondragstart 
     - ondrop
-- [app.WheelArg](https://godoc.org/github.com/murlokswarm/app#WheelArg) for **onmousewheel** event.
+- [app.WheelEvent](https://godoc.org/github.com/murlokswarm/app#WheelEvent) for **onmousewheel** event.
 
 <a name="updaterendering"></a>
+
 ## Update rendering
 When using text/template in Render, the apperance of the component will be different depending of the values of its fields.
-
-A component is rendered when it is mounted in a context. What if one of its field is modified after being mounted?
 
 ```go
 type Hello struct {
@@ -184,7 +169,7 @@ func (h *Hello) Render() string {
         Hello, 
         <span>{{html .Name}}</span>
     </h1>
-    <input type="text" onchange="OnInputChange" />
+    <input type="text" onchange="OnInputChange">
 </div>
     `
 }
@@ -216,7 +201,7 @@ func (h *Hello) Render() string {
 <div>
     <h1>
         Hello,
-        <World Name="{{html .Name}}" />
+        <World name="{{.Name}}">
     </h1>
 </div>
     `
@@ -230,7 +215,7 @@ func (w *World) Render() string {
 	return `
 <span>
     {{if .Name}}
-        {{html .Name}}
+        {{.Name}}
     {{else}}
         World
     {{end}}
@@ -239,8 +224,8 @@ func (w *World) Render() string {
 }
 
 func init() {
-	app.RegisterComponent(&Hello{})
-	app.RegisterComponent(&World{})
+	app.Import(&Hello{})
+	app.Import(&World{})
 }
 
 ```
@@ -248,34 +233,32 @@ func init() {
 Components are declared by writting their name type as a HTML tag.
 
 ```html
-<World />
+<World>
 ```
 
-The markup recognize them as component by their first letter capitalized
-(This is the reason why components must be exported).
-
+Component names must be different than standard HTML tag names.
 Their fields can be set by declaring them as attributes.
 
 ```html
-<World Name="{{html .Name}}" />
+<World name="{{html .Name}}">
 ```
 
-We saw sooner that a component must be registered.
+Components must be imported.
 
 ```go
-app.RegisterComponent(&Hello{})
-app.RegisterComponent(&World{})
+app.Import(&Hello{})
+app.Import(&World{})
 ```
 
 The reason of this is to specify to the markup engine which component to instantiate when 
 it find its declaration inside the markup.
 
 <a name="mounter"></a>
-## Mounter
-A component is defined as **mounted** when **it appears for the first time into a context**.
 
-Sometime, there is a need to perform some operation like a initialization or a
- [flux](https://github.com/murlokswarm/flux) store registration.
+## Mounter
+A component is defined as **mounted** when **it appears for the first time into an element**.
+
+Sometime, there is a need to perform some operation like a initializations.
 These can be done by implementing the [app.Mounter](https://godoc.org/github.com/murlokswarm/app#Mounter) interface.
 
 ```go
@@ -285,74 +268,24 @@ type Mounter interface {
 ```
 
 ```go
-type Component struct {
+type MyComponent struct {
 	Name string
 }
 
-func (c *Component) Render() string {
-	return `<div>Hello, I'm {{html .Name}}</div>`
+func (c *MyComponent) Render() string {
+	return `<div>Hello, I'm {{.Name}}</div>`
 }
 
-func (c *Component) OnMount() {
+func (c *MyComponent) OnMount() {
 	// Do some stuff.
 }
 ```
 OnMount is called when the component is mounted.
 
-Here is another example that shows when OnMount is called:
-```go
-type Foo struct {
-    DisplayBar bool
-}
-
-(c *Foo) OnMount() {
-    fmt.Println("Foo is mounted")
-}
-
-(c *Foo) Render() string {
-    return `
-<div>
-    {{if . DisplayBar}}
-    <Bar />
-    {{else}}
-    <p>Bar</p>
-    {{end}}
-</div>
-    `
-}
-
-type Bar struct {
-}
-
-(c *Bar) OnMount() {
-    fmt.Println("Bar is mounted")
-}
-
-(c *Bar) Render() string {
-    return `<p>Bar</p>`
-}
-```
-```go
-foo := &Foo{}
-win := app.NewWindow(app.Window{
-			Title:          "Foo",
-			Width:          1280,
-			Height:         720,
-		})
-
-win.Mount(foo)          // foo.OnMount is called.
-                        //      -> Because foo.DisplayBar is false, no bar component
-                        //         is present or mounted at this point.
-foo.DisplayBar = true   // Modification of foo.
-app.Render(foo)         // Rendering of foo. 
-                        //      -> a new sub component of type Bar appears.
-                        //      -> Bar is mounted.
-                        //      -> Bar.OnMount is called.
-```
-
 <a name="dismounter"></a>
+
 ## Dismounter
-A component is defined as dismounted when it is taken out of a context.
+A component is defined as dismounted when it is taken out of an element.
 
 You may want to perform some final operations when it happens.
 These can be done by implementing the [Dismounter](https://godoc.org/github.com/murlokswarm/app#Dismounter) interface.
@@ -364,15 +297,15 @@ type Dismounter interface {
 ```
 
 ```go
-type Component struct {
+type MyComponent struct {
 	Name string
 }
 
-func (c *Component) Render() string {
+func (c *MyComponent) Render() string {
 	return `<div>Hello, I'm {{html .Name}}</div>`
 }
 
-func (c *Component) OnDismount() {
+func (c *MyComponent) OnDismount() {
 	// Do some stuff.
 }
 ```
