@@ -58,29 +58,30 @@ Changes related to components:
 - In ```Render```, **get rid of self closing tags** for **void elements**,
   **menuitem** and **component** tags:
 
-    v1 (XML tag) | v2 (HTML5 tag)
-    - | -
-    ```<Component />``` | ```<Component>```
-    ```<br />``` | ```<br>```
-    ```<img />``` | ```<img>```
-    ```<input />``` | ```<input>```
-    ```<menuitem />``` | ```<menuitem></menuitem>```
-    ```<area />``` | ```<area>```
-    ```<base />``` | ```<base>```
-    ```<col />``` | ```<col>```
-    ```<embed />``` | ```<embed>```
-    ```<keygen />``` | ```<keygen>```
-    ```<link />``` | ```<link>```
-    ```<meta />``` | ```<meta>```
-    ```<param />``` | ```<param>```
-    ```<source />``` | ```<source>```
-    ```<track />``` | ```<track>```
+v1 (XML tag) | v2 (HTML5 tag)
+- | -
+```<Component />``` | ```<Component>```
+```<br />``` | ```<br>```
+```<img />``` | ```<img>```
+```<input />``` | ```<input>```
+```<menuitem />``` | ```<menuitem></menuitem>```
+```<area />``` | ```<area>```
+```<base />``` | ```<base>```
+```<col />``` | ```<col>```
+```<embed />``` | ```<embed>```
+```<keygen />``` | ```<keygen>```
+```<link />``` | ```<link>```
+```<meta />``` | ```<meta>```
+```<param />``` | ```<param>```
+```<source />``` | ```<source>```
+```<track />``` | ```<track>```
 
 - Interface changes:
-    interface (v1) | mehod (v1) | interface (v2) | method (v2)
-    - | - | - | -
-    Hrefer | ```OnHref(URL *url.URL)``` | Navigable | ```OnNavigate(u *url.URL)```
-    TemplateFuncMapper | ```FuncMaps() template.FuncMap``` | ComponentWithExtendedRender | ```Funcs() map[string]interface{}```
+    
+interface (v1) | mehod (v1) | interface (v2) | method (v2)
+- | - | - | -
+Hrefer | ```OnHref(URL *url.URL)``` | Navigable | ```OnNavigate(u *url.URL)```
+TemplateFuncMapper | ```FuncMaps() template.FuncMap``` | ComponentWithExtendedRender | ```Funcs() map[string]interface{}```
 
 <a name="app"></a>
 
@@ -120,20 +121,20 @@ Changes related to the app API:
     ```
 
 - Functions changes:
-    app (v1) | app (v2)
-    - | -
-    ```func Resources() string``` | ```Resources(path ...string) string```
-    ```func Storage() string``` | ```Storage(path ...string) string ```
-    ```func MenuBar() (menu Contexter, ok bool)``` | ```func MenuBar() Menu```
-    ```func Dock() (d Docker, ok bool)``` | ```func Dock() DockTile```
-    ```var UIChan chan func()``` | ```func CallOnUIGoroutine(f func())```
-    ```func RegisterComponent(c Componer)``` | ```func Import(c Component)```
-    ```func NewWindow(w Window) Windower``` | ```func NewWindow(c WindowConfig) (Window, error)```
-    ```func NewContextMenu() Contexter``` | ```func NewContextMenu(c MenuConfig) (Menu, error)```
-    ```func NewFilePicker(p FilePicker) Elementer``` | ```func NewFilePanel(c FilePanelConfig) error ```
-    ```func NewShare(s Share) Elementer``` | ```func NewShare(v interface{}) error```
-    ```func Context(c Componer) Contexter``` | ```func ElementByComponent(c Component) (ElementWithComponent, error)```
-    ```func Context(c Componer) Contexter```| ```func WindowByComponent(c Component) (Window, error)```
+app (v1) | app (v2)
+- | -
+```func Resources() string``` | ```Resources(path ...string) string```
+```func Storage() string``` | ```Storage(path ...string) string ```
+```func MenuBar() (menu Contexter, ok bool)``` | ```func MenuBar() Menu```
+```func Dock() (d Docker, ok bool)``` | ```func Dock() DockTile```
+```var UIChan chan func()``` | ```func CallOnUIGoroutine(f func())```
+```func RegisterComponent(c Componer)``` | ```func Import(c Component)```
+```func NewWindow(w Window) Windower``` | ```func NewWindow(c WindowConfig) (Window, error)```
+```func NewContextMenu() Contexter``` | ```func NewContextMenu(c MenuConfig) (Menu, error)```
+```func NewFilePicker(p FilePicker) Elementer``` | ```func NewFilePanel(c FilePanelConfig) error ```
+```func NewShare(s Share) Elementer``` | ```func NewShare(v interface{}) error```
+```func Context(c Componer) Contexter``` | ```func ElementByComponent(c Component) (ElementWithComponent, error)```
+```func Context(c Componer) Contexter```| ```func WindowByComponent(c Component) (Window, error)```
 
 <a name="window"></a>
 
@@ -160,10 +161,11 @@ Changes related to the app API:
 
 ## Dock
 - Method signatures return errors:
-    Docker (v1) | DockTile (v2)
-    - | -
-    ```SetIcon(imageName string)``` | ```SetIcon(name string) error```
-    ```SetBadge(v interface{})``` | ```SetBadge(v interface{}) error```
+
+Docker (v1) | DockTile (v2)
+- | -
+```SetIcon(imageName string)``` | ```SetIcon(name string) error```
+```SetBadge(v interface{})``` | ```SetBadge(v interface{}) error```
 
 <a name="picker"></a>
 
@@ -172,9 +174,9 @@ Changes related to the app API:
 
 - ```app.FilePicker``` becomes ```app.FilePanelConfig```
 
-    app.FilePicker fields (v1) | app.FilePanelConfig fields (v2)
-    - | -
-    ```NoDir``` | ```IgnoreDirectories```
-    ```NoFile``` | ```IgnoreFiles```
-    ```OnPick``` | ```OnSelect```
+app.FilePicker fields (v1) | app.FilePanelConfig fields (v2)
+- | -
+```NoDir``` | ```IgnoreDirectories```
+```NoFile``` | ```IgnoreFiles```
+```OnPick``` | ```OnSelect```
 
