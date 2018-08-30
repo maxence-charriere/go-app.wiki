@@ -8,7 +8,13 @@ It should install https://github.com/murlokswarm/app/tree/master/cmd/goapp.
 Then go to your `main.go` location and type the command below:
 ```sh
 # Build a .app:
-goapp mac build -bundle
+goapp mac build
+
+# Run a .app:
+goapp mac run YOUR_APP.app
+
+# Build and run a .app:
+goapp mac run
 
 # Help:
 goapp Mac build -h
