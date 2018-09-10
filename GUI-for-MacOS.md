@@ -17,7 +17,7 @@ YOUR_EDITOR main.go
 ```go
 // YOUR_REPO/main.go
 
-// Compo.
+// Compo:
 type Hello struct {
     Name string
 }
