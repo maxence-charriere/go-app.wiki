@@ -49,7 +49,7 @@ func main() {
 
 ## Build and run
 
-```go
+```sh
 # Build a .app:
 goapp mac build
 
@@ -57,7 +57,7 @@ goapp mac build
 goapp mac run
 
 # Help:
-goapp mac build -h
+goapp mac -h
 ```
 
 If you want to customize the package, refer to:
