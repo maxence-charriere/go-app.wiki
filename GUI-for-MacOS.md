@@ -1,23 +1,22 @@
-Get the latest version:
 ```sh
-go get -u -v github.com/murlokswarm/app/...
-```
+# Get the latest version:
+goapp update -v
 
-It should install https://github.com/murlokswarm/app/tree/master/cmd/goapp.
+# Go to your repo:
+cd YOUR_REPO
 
-Then go to your `main.go` location and type the command below:
-```sh
+# Init repo (if new):
+goapp mac init -v
+YOUR_EDITOR main.go
+
 # Build a .app:
 goapp mac build
-
-# Run a .app:
-goapp mac run YOUR_APP.app
 
 # Build and run a .app:
 goapp mac run
 
 # Help:
-goapp Mac build -h
+goapp mac build -h
 ```
 
 If you want to customize the package, refer to:
