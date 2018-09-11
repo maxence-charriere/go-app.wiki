@@ -2,7 +2,7 @@
 
 CSS files must be located in `YOUR_REPO/resources/css`.
 
-The default behavior is that **all the files within this directory are
+The default behavior is that **all the .css files within this directory are
 included** into the HTML based
 [elems](https://godoc.org/github.com/murlokswarm/app#Elem) that support CSS:
 
