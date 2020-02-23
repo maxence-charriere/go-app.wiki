@@ -3,6 +3,8 @@
 - [Description](#description)
 - [Usage](#usage)
 - [Static resources](#static-resources)
+  - [CSS](#css)
+  - [JavaScript](#javascript)
 
 ## Description
 
@@ -75,4 +77,36 @@ cmd/luck-server     # Server directory
 └── web             # Web directory where static resources must be located
     ├── icon.png    # Image
     └── luck.css    # CSS file
+```
+
+### CSS
+
+[CSS](https://en.wikipedia.org/wiki/Cascading_Style_Sheets) files are file containing styles to shape the look of the progressive web app.
+
+In addition to being located in the web directory, they must be referenced in the [app.Handler](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Handler) in order to have their styles available within the app.
+
+Example of a CSS file named `web/luck.css`:
+
+```go
+h := &app.Handler{
+    Styles: []string{
+        "/web/luck.css",
+    },
+}
+```
+
+### JavaScript
+
+Even if this package is about using Go rather than JavaScript, there are still some use cases where JS might still be required.
+
+Like CSS files, JavaScript files must also be located in the web directory and referenced in the [app.Handler](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Handler).
+
+Example of a JavaScript file named `web/luck.js`
+
+```go
+h := &app.Handler{
+    Scripts: []string{
+        "/web/luck.js",
+    },
+}
 ```
