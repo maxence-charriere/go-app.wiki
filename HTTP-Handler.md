@@ -1,3 +1,9 @@
+Table of Contents:
+
+- [Description](#Description)
+
+## Description
+
 The HTTP handler is what is serving a progressive web app and its resources:
 
 - **app.wasm:** The web assembly binary built with `GOARCH=wasm GOOS=js go build -o app.wasm`
