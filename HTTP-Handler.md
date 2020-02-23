@@ -14,3 +14,5 @@ The HTTP handler is what is serving a progressive web app and its resources:
 - **CSS files:** The styles used by the app
 - **JavaScript files:** Thes scripts used by the app
 - **Other static resources:** Images, fonts, sounds, ...
+
+It is used in servers or cloud functions.
