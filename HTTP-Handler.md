@@ -5,6 +5,7 @@
 - [Static resources](#static-resources)
   - [CSS](#css)
   - [JavaScript](#javascript)
+- [Version](#version)
 
 ## Description
 
@@ -19,7 +20,7 @@ The HTTP handler is what is serving a progressive web app and its resources:
 - **JavaScript files:** Thes scripts used by the app
 - **Other static resources:** Images, fonts, sounds, ...
 
-It is used in servers or cloud functions.
+The handler also provides offline mode. It can be used to build servers and cloud functions.
 
 ## Usage
 
@@ -110,3 +111,29 @@ h := &app.Handler{
     },
 }
 ```
+
+## Version
+
+As mentioned previously, the handler supports offline mode for progressive web apps.
+
+To do this, the browser is caching most of the app resources. The way it knows if there is changes in the app is by looking for changes on `app-worker.js`.
+
+Because the `app-worker.js` file served contains the handler version, modifying the version triggers the PWA to update.
+
+Defining a version is done depending on the situation:
+
+- **Development:** The version should be set to an empty string. Doing so will change the version at each server start. Note that if you update the application, you must also relaunch the server in order to see the changes in the browser.
+
+  ```go
+    h := &app.Handler{
+        Version: "",
+    }
+  ```
+
+- **Online deployment:** The version should be set in order to avoid that the browser continuously makes updates when there are multiple instances serving the app.
+
+  ```go
+    h := &app.Handler{
+        Version: "wIKiverSiON",
+    }
+  ```
