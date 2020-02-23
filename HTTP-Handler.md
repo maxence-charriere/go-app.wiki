@@ -2,6 +2,7 @@
 
 - [Description](#description)
 - [Usage](#usage)
+- [Static resources](#usage)
 
 ## Description
 
@@ -58,4 +59,20 @@ err := http.ListenAndServe(":7000", h)
 if err != nil {
     // handle error
 }
+```
+
+## Static resources
+
+Statics resources are resources such as CSS files, JavaScript files, images, sounds and so on.
+
+They must be located in a directory named `web` at the same location as the server binary. For security reasons, the app.Handler only serves files from within the web directory.
+
+```sh
+cmd/luck-server     # Server directory
+├── app.wasm        # App binary (built with `GOARCH=wasm GOOS=js go build -o app.wasm`)
+├── luck-server     # Server binary (build with `go build`)
+├── main.go         # Server code
+└── web             # Web directory where static resources must be located
+    ├── icon.png    # Image
+    └── luck.css    # CSS file
 ```
