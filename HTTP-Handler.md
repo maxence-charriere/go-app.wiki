@@ -29,8 +29,6 @@ The HTTP handler is implemented in the [app.Handler](https://pkg.go.dev/github.c
 - JavaScript files
 - PWA manifest data
 
-Example:
-
 ```go
 h := &app.Handler{
     Name:        "Luck",
@@ -50,5 +48,14 @@ h := &app.Handler{
         "/web/luck.css",
     },
     Version: "wIKiverSiON",
+}
+```
+
+Then it can be used with the [standard http package](https://golang.org/pkg/net/http/) to build a server.
+
+```go
+err := http.ListenAndServe(":7000", h)
+if err != nil {
+    // handle error
 }
 ```
