@@ -2,7 +2,7 @@
 
 - [Description](#description)
 - [Usage](#usage)
-- [Static resources](#usage)
+- [Static resources](#static-resources)
 
 ## Description
 
