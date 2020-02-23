@@ -1,6 +1,7 @@
-Table of Contents:
+## Table of Contents
 
 - [Description](#description)
+- [Usage](#usage)
 
 ## Description
 
@@ -16,3 +17,38 @@ The HTTP handler is what is serving a progressive web app and its resources:
 - **Other static resources:** Images, fonts, sounds, ...
 
 It is used in servers or cloud functions.
+
+## Usage
+
+The HTTP handler is implemented in the [app.Handler](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Handler) struct. All its fields are about set up app data such as:
+
+- Title
+- Metadata
+- Icons
+- CSS files
+- JavaScript files
+- PWA manifest data
+
+Example:
+
+```go
+h := &app.Handler{
+    Name:        "Luck",
+    Author:      "Maxence Charriere",
+    Description: "Lottery numbers generator.",
+    Icon: app.Icon{
+        Default: "/web/icon.png",
+    },
+    Keywords: []string{
+        "EuroMillions",
+        "MEGA Millions",
+        "Powerball",
+    },
+    ThemeColor:      "#000000",
+    BackgroundColor: "#000000",
+    Styles: []string{
+        "/web/luck.css",
+    },
+    Version: "wIKiverSiON",
+}
+```
