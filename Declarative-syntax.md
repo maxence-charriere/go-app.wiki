@@ -2,8 +2,11 @@
 
 - [Description](#description)
 - [HTML elements](#html-elements)
+  - [Self closing elements](#self-closing-elements)
+  - [Standard elements](#standard-elements)
+  - [Style](#style)
+  - [Raw elements](#raw-elements)
 - [Components](#components)
-- [Raw elements](#raw-elements)
 - [If/Else](#if/else)
 - [Range](#range)
   - [Slice](#slice)
@@ -11,13 +14,19 @@
 
 ## Description
 
-Writing components involves describing how the UI it represents looks like.
+Writing components requires to describe how the UI looks like.
 
-In the previous version of this package or other libraries like React, this is done by writing HTML code where some Go or JavaScript is injected in the middle.
+In the previous version of this package, this was done by writing HTML code as templated strings where Go code was called by hidden mechanisms.
 
-While it works very well with React/JSX, the previous version was using templated HTML strings, which prevents the use of HTML linter, formatter or editor auto-complete. The result was that it was easy to make mistakes when writing HTML.
+While it was working well, it had some drawback related to HTML written in Go strings:
 
-**app** now uses only Go to describe a GUI, by providing functions and interfaces based on HTML elements.
+- No linter
+- No code format
+- No code editor auto-complete
+
+The result was that it was easy to make mistakes when writing HTML.
+
+The **app** package now provides interfaces and functions based on HTML elements. By using a chaining mechanism and the Go syntax, writing a UI is now done in a declarative fashion and without using another language.
 
 Here is an example that describes a title and its text:
 
@@ -38,9 +47,15 @@ Here is an example that describes a title and its text:
 
 ## HTML elements
 
-## Components
+### Self closing elements
 
-## Raw elements
+### Standard elements
+
+### Style
+
+### Raw elements
+
+## Components
 
 ## If/Else
 
