@@ -68,16 +68,16 @@ if err != nil {
 
 Statics resources are resources such as CSS files, JavaScript files, images, sounds and so on.
 
-They must be located in a directory named `web` at the same location as the server binary. For security reasons, the app.Handler only serves files from within the web directory.
+They must be located in a directory named `web` at the same location as the server binary. For security reasons, the app.Handler only serves static files from within the web directory.
 
 ```sh
 cmd/luck-server     # Server directory
-├── app.wasm        # App binary (built with `GOARCH=wasm GOOS=js go build -o app.wasm`)
-├── luck-server     # Server binary (build with `go build`)
-├── main.go         # Server code
-└── web             # Web directory where static resources must be located
-    ├── icon.png    # Image
-    └── luck.css    # CSS file
+├── app.wasm        # App binary:      Accessible from /app.wasm
+├── luck-server     # Server binary:   Not accessible
+├── main.go         # Server source:   Not accessible
+└── web             # Web directory:   Where static resources must be located
+    ├── icon.png    # Image:           Accessible from /web/icon.png
+    └── luck.css    # CSS file:        Accessible from /web/luck.css
 ```
 
 ### CSS
@@ -102,7 +102,7 @@ Even if this package is about using Go rather than JavaScript, there are still s
 
 Like CSS files, JavaScript files must also be located in the web directory and referenced in the [app.Handler](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Handler).
 
-Example of a JavaScript file named `web/luck.js`
+Example of a JavaScript file named `web/luck.js`:
 
 ```go
 h := &app.Handler{
@@ -118,17 +118,19 @@ As mentioned previously, the handler supports offline mode for progressive web a
 
 To do this, the browser is caching most of the app resources. The way it knows if there is changes in the app is by looking for changes on `app-worker.js`.
 
-Because the `app-worker.js` file served contains the handler version, modifying the version triggers the PWA to update.
+When generating the app worker, the handler is inserting the version in the worker code, which makes it different at each version change, and allows to trigger PWA updates on the browser.
 
 Defining a version is done depending on the situation:
 
-- **Development:** The version should be set to an empty string. Doing so will change the version at each server start. Note that if you update the application, you must also relaunch the server in order to see the changes in the browser.
+- **Development:** The version should be set to an empty string. Doing so will change the version at each server start.
 
   ```go
     h := &app.Handler{
         Version: "",
     }
   ```
+
+  Note that if you update the application, you must also relaunch the server in order to see the changes in the browser.
 
 - **Online deployment:** The version should be set in order to avoid that the browser continuously makes updates when there are multiple instances serving the app.
 
