@@ -26,7 +26,7 @@ While it was working well, it had some drawback related to HTML written in Go st
 
 The result was that it was easy to make mistakes when writing HTML.
 
-The **app** package now provides interfaces and functions based on HTML elements. By using a chaining mechanism and the Go syntax, writing a UI is now done in a declarative fashion and without using another language.
+The **app** package now provides interfaces and functions based on HTML elements. By using a chaining mechanism and the Go syntax, writing a UI is now done in a declarative fashion, without using another language.
 
 Here is an example that describes a title and its text:
 
