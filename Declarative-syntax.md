@@ -38,7 +38,7 @@ Here is an example that describes a title and its text:
                 app.Text("Build a GUI with Go"),
             ),
         app.P().
-            Class("content").
+            Class("text").
             Body(
                 app.Text("Just because Go and this package are really awesome!"),
             ),
