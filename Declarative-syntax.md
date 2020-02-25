@@ -2,9 +2,12 @@
 
 - [Description](#description)
 - [HTML elements](#html-elements)
-  - [Self closing elements](#self-closing-elements)
-  - [Standard elements](#standard-elements)
+  - [Create](#create)
+  - [Attributes](#attributes)
   - [Style](#style)
+  - [Event handlers](#event-handlers)
+  - [Standard elements](#standard-elements)
+  - [Self closing elements](#self-closing-elements)
   - [Raw elements](#raw-elements)
 - [Components](#components)
 - [If/Else](#if/else)
@@ -47,11 +50,71 @@ Here is an example that describes a title and its text:
 
 ## HTML elements
 
-### Self closing elements
+The app package provides an interface for each standard HTML element.
+
+Here is a simplified version of the interface for a [\<div>](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#HTMLDiv) element:
+
+```go
+type HTMLDiv interface {
+	// Attributes:
+	Body(nodes ...Node) HTMLDiv
+	Class(v string) HTMLDiv
+	ID(v string) HTMLDiv
+	Style(k, v string) HTMLDiv
+
+    // Event handlers:
+	OnClick(h EventHandler) HTMLDiv
+	OnKeyPress(h EventHandler) HTMLDiv
+	OnMouseOver(h EventHandler) HTMLDiv
+}
+```
+
+### Create
+
+An HTML element can be created by calling a function named after its name:
+
+```go
+div := app.Div()
+```
+
+### Attributes
+
+HTML element interfaces provide functions to set its attributes:
+
+```go
+div := app.Div().Class("my-class")
+```
+
+Multiple attributes can be set by using the chaining mechanism:
+
+```go
+div := app.Div().
+    ID("id-name").
+    Class("class-name")
+```
+
+### Style
+
+Style is an attribute that sets the element style with CSS. It is set by calling the `Style()` method with a CSS property name and its value.
+
+```go
+div := app.Div().Style("width", "400px")
+```
+
+Multiple styles can be set by calling the `Style()` method successively:
+
+```go
+div := app.Div().
+    Style("width", "400px").
+    Style("height", "200px").
+    Style("background-color", "deepskyblue")
+```
+
+### Event handlers
 
 ### Standard elements
 
-### Style
+### Self closing elements
 
 ### Raw elements
 
@@ -64,3 +127,11 @@ Here is an example that describes a title and its text:
 ### Slice
 
 ### Map
+
+```
+
+```
+
+```
+
+```
