@@ -56,16 +56,16 @@ Here is a simplified version of the interface for a [\<div>](https://pkg.go.dev/
 
 ```go
 type HTMLDiv interface {
-	// Attributes:
-	Body(nodes ...Node) HTMLDiv
-	Class(v string) HTMLDiv
-	ID(v string) HTMLDiv
-	Style(k, v string) HTMLDiv
+    // Attributes:
+    Body(nodes ...Node) HTMLDiv
+    Class(v string) HTMLDiv
+    ID(v string) HTMLDiv
+    Style(k, v string) HTMLDiv
 
     // Event handlers:
-	OnClick(h EventHandler) HTMLDiv
-	OnKeyPress(h EventHandler) HTMLDiv
-	OnMouseOver(h EventHandler) HTMLDiv
+    OnClick(h EventHandler) HTMLDiv
+    OnKeyPress(h EventHandler) HTMLDiv
+    OnMouseOver(h EventHandler) HTMLDiv
 }
 ```
 
