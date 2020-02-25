@@ -125,14 +125,10 @@ onClick := func(src app.Value, e app.Event) {
     fmt.Println("onClick is called")
 }
 
-onKeyPress := func(src app.Value, e app.Event) {
-    fmt.Println("onKeyPress is called")
-}
-
-div := app.Div().
-    OnClick(onClick).
-    OnKeyPress(onKeyPress)
+div := app.Div().OnClick(onClick)
 ```
+
+Note that [app.Value](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Value) and [app.Event](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Event) are JavaScript objects wrapped in Go interfaces. See the [JS Values topic](/JS-Values) to know more about it.
 
 ### Standard elements
 
