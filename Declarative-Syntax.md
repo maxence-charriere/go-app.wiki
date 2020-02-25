@@ -8,6 +8,7 @@
   - [Event handlers](#event-handlers)
   - [Standard elements](#standard-elements)
   - [Self closing elements](#self-closing-elements)
+  - [Text](#Text)
   - [Raw elements](#raw-elements)
 - [Components](#components)
 - [If/Else](#if/else)
@@ -132,9 +133,47 @@ Note that [app.Value](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/ap
 
 ### Standard elements
 
+Standard elements are elements that can contain other elements. To do so they provide the `Body()` method which takes other elements as parameters:
+
+```go
+div := app.Div().Body(
+    app.H1().Body(
+        app.Text("Title"),
+    ),
+    app.P().Body(
+        app.Text("Content"),
+    ),
+)
+```
+
 ### Self closing elements
 
+Self-closing elements are elements that cannot contain other elements.
+
+```go
+img := app.Img().Src("/myImage.png")
+br := app.Br()
+```
+
+### Text
+
+Text represents simple HTML text. It is created by calling the [app.Text()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Text) function:
+
+```go
+text := app.Text("hello world")
+```
+
 ### Raw elements
+
+There is some case where some raw HTML code might be required. It can be done by using the [app.Raw()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Raw) function with HTML code as argument:
+
+```go
+svg := app.Raw(`
+<svg width="100" height="100">
+    <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
+</svg>
+`)
+```
 
 ## Components
 
@@ -145,11 +184,3 @@ Note that [app.Value](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/ap
 ### Slice
 
 ### Map
-
-```
-
-```
-
-```
-
-```
