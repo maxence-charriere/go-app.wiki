@@ -175,6 +175,8 @@ svg := app.Raw(`
 `)
 ```
 
+Be aware that using this function is unsafe since there is no check on HTML construct or format.
+
 ## Components
 
 ## If/Else
