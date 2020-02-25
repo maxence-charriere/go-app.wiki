@@ -112,6 +112,28 @@ div := app.Div().
 
 ### Event handlers
 
+[Event handlers](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#EventHandler) are functions that are called when an HTML event occurs. They must have the following signature:
+
+```go
+func(src app.Value, e app.Event)
+```
+
+Like attributes, element interfaces provide methods to attach event handlers the events it generates:
+
+```go
+onClick := func(src app.Value, e app.Event) {
+    fmt.Println("onClick is called")
+}
+
+onKeyPress := func(src app.Value, e app.Event) {
+    fmt.Println("onKeyPress is called")
+}
+
+div := app.Div().
+    OnClick(onClick).
+    OnKeyPress(onKeyPress)
+```
+
 ### Standard elements
 
 ### Self closing elements
