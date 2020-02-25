@@ -52,7 +52,7 @@ Here is an example that describes a title and its text:
 
 The app package provides an interface for each standard HTML element.
 
-Here is a simplified version of the interface for a [\<div>](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#HTMLDiv) element:
+Here is a simplified version of the interface for a [\<div>](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#HTMLDiv):
 
 ```go
 type HTMLDiv interface {
@@ -79,7 +79,7 @@ div := app.Div()
 
 ### Attributes
 
-HTML element interfaces provide functions to set its attributes:
+Element interfaces provide methods to set its attributes:
 
 ```go
 div := app.Div().Class("my-class")
@@ -95,7 +95,7 @@ div := app.Div().
 
 ### Style
 
-Style is an attribute that sets the element style with CSS. It is set by calling the `Style()` method with a CSS property name and its value.
+Style is an attribute that sets the element style with CSS. It is set by calling the `Style()` method with a CSS property name and value.
 
 ```go
 div := app.Div().Style("width", "400px")
