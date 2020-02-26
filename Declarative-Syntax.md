@@ -56,7 +56,7 @@ Here is an example that describes a title and its text:
 
 The app package provides an interface for each standard HTML element.
 
-Here is a simplified version of the interface for a [\<div>](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#HTMLDiv):
+Here is a simplified version of the interface for a [\<div>](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#HTMLDiv):
 
 ```go
 type HTMLDiv interface {
@@ -116,7 +116,7 @@ div := app.Div().
 
 ### Event handlers
 
-[Event handlers](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#EventHandler) are functions that are called when an HTML event occurs. They must have the following signature:
+[Event handlers](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#EventHandler) are functions that are called when an HTML event occurs. They must have the following signature:
 
 ```go
 func(src app.Value, e app.Event)
@@ -132,7 +132,7 @@ onClick := func(src app.Value, e app.Event) {
 div := app.Div().OnClick(onClick)
 ```
 
-Note that [app.Value](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Value) and [app.Event](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Event) are JavaScript objects wrapped in Go interfaces. See the [JS Values topic](JS-Values) to know more about it.
+Note that [app.Value](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Value) and [app.Event](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Event) are JavaScript objects wrapped in Go interfaces. See the [JS Values topic](JS-Values) to know more about it.
 
 ### Standard elements
 
@@ -160,7 +160,7 @@ br := app.Br()
 
 ### Text
 
-Text represents simple HTML text. It is created by calling the [app.Text()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Text) function:
+Text represents simple HTML text. It is created by calling the [app.Text()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Text) function:
 
 ```go
 text := app.Text("hello world")
@@ -168,7 +168,7 @@ text := app.Text("hello world")
 
 ### Raw elements
 
-There is some case where some raw HTML code might be required. It can be done by using the [app.Raw()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Raw) function with HTML code as argument:
+There is some case where some raw HTML code might be required. It can be done by using the [app.Raw()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Raw) function with HTML code as argument:
 
 ```go
 svg := app.Raw(`
@@ -182,7 +182,7 @@ Be aware that using this function is unsafe since there is no check on HTML cons
 
 ## Components
 
-[Components](Components) are structs that let you split the UI into independent and reusable pieces. They implement the [app.Composer](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Composer) interface and can be embedded within a standard HTML element:
+[Components](Components) are structs that let you split the UI into independent and reusable pieces. They implement the [app.Composer](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Composer) interface and can be embedded within a standard HTML element:
 
 ```go
 // bar component
@@ -205,7 +205,7 @@ func fooBar() app.UI {
 
 ## Condition
 
-[Condition](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Condition) is a construct that selects the UI elements that satisfy a condition. It is created by calling the [app.If()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#If) function.
+[Condition](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Condition) is a construct that selects the UI elements that satisfy a condition. It is created by calling the [app.If()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#If) function.
 
 ### If
 
@@ -274,7 +274,7 @@ div := app.Div().Body(
 
 ## Range
 
-Range represents a [range loop](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#RangeLoop) that shows UI elements generated from a slice or map. It is created by calling the [app.Range()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Range) function.
+Range represents a [range loop](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#RangeLoop) that shows UI elements generated from a slice or map. It is created by calling the [app.Range()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Range) function.
 
 ### Slice
 
