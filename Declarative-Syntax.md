@@ -33,7 +33,7 @@ While it was working well, it had some drawback related to HTML written in Go st
 
 The result was that it was easy to make mistakes when writing HTML.
 
-The **app** package now provides interfaces and functions based on HTML elements. By using a chaining mechanism and the Go syntax, writing a UI is now done in a declarative fashion, without using another language.
+**go-app** now provides interfaces and functions based on HTML elements. By using a chaining mechanism and the Go syntax, writing a UI is now done in a declarative fashion, without using another language.
 
 Here is an example that describes a title and its text:
 
@@ -54,7 +54,7 @@ Here is an example that describes a title and its text:
 
 ## HTML elements
 
-The app package provides an interface for each standard HTML element.
+The package provides an interface for each standard HTML element.
 
 Here is a simplified version of the interface for a [\<div>](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#HTMLDiv):
 
