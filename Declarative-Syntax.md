@@ -11,7 +11,10 @@
   - [Text](#Text)
   - [Raw elements](#raw-elements)
 - [Components](#components)
-- [If/Else](#if/else)
+- [Condition](#condition)
+  - [If](#if)
+  - [ElseIf](#elseif)
+  - [else](#else)
 - [Range](#range)
   - [Slice](#slice)
   - [Map](#map)
@@ -179,7 +182,95 @@ Be aware that using this function is unsafe since there is no check on HTML cons
 
 ## Components
 
-## If/Else
+[Components](Components) are structs that let you split the UI into independent and reusable pieces. They implement the [app.Composer](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Composer) interface and can be embedded within a standard HTML element:
+
+```go
+// bar component
+type bar struct {
+    app.Compo
+}
+
+func (b *bar) Render() app.UI {
+    return app.Text("bar")
+}
+
+// A function that returns a div that contains a text and a bar component.
+func fooBar() app.UI {
+    return app.Div().Body(
+        app.Text("foo"),
+        &bar{},
+    )
+}
+```
+
+## Condition
+
+Condition is a construct that selects the UI elements that satisfy a condition.
+
+### If
+
+Here is an If example that shows a title only when the `showTitle` value is `true`.
+
+```go
+var showTitle bool
+
+div := app.Div().Body(
+    app.If(showTitle,
+        app.H1().Body(        // Shown when showTitle == true
+            app.Text("hello"),
+        ),
+    ),
+)
+```
+
+### ElseIf
+
+Here is an ElseIf example that shows a title in different colors depending on an `int` value.
+
+```go
+var value int
+
+div := app.Div().Body(
+    app.If(value > 7,
+        app.H1().
+            Style("color", "green").
+            Body(
+                app.Text("Good!"),
+            ),
+    ).ElseIf(value < 4,
+        app.H1().
+            Style("color", "red").
+            Body(
+                app.Text("Bad!"),
+            ),
+    ).Else(
+        app.H1().
+            Style("color", "orange").
+            Body(
+                app.Text("So so!"),
+            ),
+    ),
+)
+
+```
+
+### Else
+
+Here is an Else example that shows a simple text when the `showTitle` value is `false`.
+
+```go
+var showTitle bool
+
+div := app.Div().Body(
+    app.If(showTitle,
+        app.H1().Body(
+            app.Text("hello"),
+        ),
+    ).Else(
+        app.Text("world"),     // Shown when showTitle == false
+    ),
+)
+```
 
 ## Range
 
