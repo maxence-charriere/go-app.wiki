@@ -205,11 +205,11 @@ func fooBar() app.UI {
 
 ## Condition
 
-Condition is a construct that selects the UI elements that satisfy a condition.
+[Condition](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Condition) is a construct that selects the UI elements that satisfy a condition. It is created by calling the [app.If()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#If) function.
 
 ### If
 
-Here is an If example that shows a title only when the `showTitle` value is `true`.
+Here is an If example that shows a title only when the `showTitle` value is `true`:
 
 ```go
 var showTitle bool
@@ -225,7 +225,7 @@ div := app.Div().Body(
 
 ### ElseIf
 
-Here is an ElseIf example that shows a title in different colors depending on an `int` value.
+Here is an ElseIf example that shows a title in different colors depending on an `int` value:
 
 ```go
 var value int
@@ -256,7 +256,7 @@ div := app.Div().Body(
 
 ### Else
 
-Here is an Else example that shows a simple text when the `showTitle` value is `false`.
+Here is an Else example that shows a simple text when the `showTitle` value is `false`:
 
 ```go
 var showTitle bool
@@ -274,6 +274,49 @@ div := app.Div().Body(
 
 ## Range
 
+Range represents a [range loop](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#RangeLoop) that shows UI elements generated from a slice or map. It is created by calling the [app.Range()](https://pkg.go.dev/github.com/maxence-charriere/app/pkg/app#Range) function.
+
 ### Slice
 
+Here is a slice example that shows an unordered list from a `[]string`:
+
+```go
+data := []string{
+    "hello",
+    "go-app",
+    "is",
+    "sexy",
+}
+
+ul := app.Ul().Body(
+    app.Range(data).Slice(func(i int) app.UI {
+        return app.Li().Body(
+            app.Text(data[i]),
+        )
+    }),
+)
+
+```
+
 ### Map
+
+Here is a map example that shows an unordered list from a `map[string]int`:
+
+```go
+data := map[string]int{
+    "Go":         10,
+    "JavaScript": 4,
+    "Python":     6,
+    "C":          8,
+}
+
+ul := app.Ul().Body(
+    app.Range(data).Map(func(k string) app.UI {
+        s := fmt.Sprintf("%s: %v/10", k, data[k])
+
+        return app.Li().Body(
+            app.Text(s),
+        )
+    }),
+)
+```
