@@ -12,7 +12,7 @@
 
 ## Description
 
-Components are structs that satisfy the [app.Composer](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Composer) interface. They let you split the UI into independent and reusable pieces.
+Components are structs that let you split the UI into independent and reusable pieces.
 
 Here is a component example that shows a hello world:
 
@@ -69,7 +69,7 @@ func (h *hello) Render() app.UI {
 }
 ```
 
-It returns an [app.UI](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#UI) element that can be either an HTML element or another component.
+It returns an [app.UI](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#UI) element that can be either an [HTML element](Declarative-Syntax#html-elements) or another component.
 
 See the [Declarative Syntax](Declarative-Syntax) topic to get more info about how to shape a component.
 
