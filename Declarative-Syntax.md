@@ -83,7 +83,7 @@ div := app.Div()
 
 ### Attributes
 
-Element interfaces provide methods to set its attributes:
+Element interfaces provide methods to set their attributes:
 
 ```go
 div := app.Div().Class("my-class")
@@ -122,7 +122,7 @@ div := app.Div().
 func(src app.Value, e app.Event)
 ```
 
-Like attributes, element interfaces provide methods to attach event handlers the events it generates:
+Like attributes, element interfaces provide methods to attach event handlers to the events it generates:
 
 ```go
 onClick := func(src app.Value, e app.Event) {
