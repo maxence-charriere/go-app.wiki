@@ -113,7 +113,7 @@ type foo struct {
 func (f *foo) Render() app.UI {
     return app.P().Body(
         app.Text("Foo, "),
-        &bar{},            // <-- Embeds the bar component
+        &bar{},            // <-- bar component
     )
 }
 
