@@ -100,6 +100,34 @@ Under the hood, the update method creates a new state that is compared to the cu
 
 ## Composing Components
 
+Components can refer to other components in their `Render()` method.
+
+Here is an example that shows `"Foo, Bar!"` by using a component that embeds another one:
+
+```go
+// foo component
+type foo struct {
+    app.Compo
+}
+
+func (f *foo) Render() app.UI {
+    return app.P().Body(
+        app.Text("Foo, "),
+        &bar{},            // <-- Embeds the bar component
+    )
+}
+
+// bar component
+type bar struct {
+    app.Compo
+}
+
+func (b *bar) Render() app.UI {
+    return app.Text("Bar!")
+}
+
+```
+
 ## Lifecycle
 
 ### OnMount
