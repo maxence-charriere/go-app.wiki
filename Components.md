@@ -88,7 +88,7 @@ func (h *hello) OnInputChange(src app.Value, e app.Event) {
 }
 ```
 
-At each change, the input value is assigned the component `name` field.
+At each change, the input value is assigned to the component `name` field.
 
 The way to tell the browser that the component appearance has to be updated is by calling the [Compo.Update()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Compo.Update) method:
 
