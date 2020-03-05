@@ -132,7 +132,7 @@ func (b *bar) Render() app.UI {
 
 Components often use other resources to represent a UI. Those resources might require to be initialized or released.
 
-The go-app package provides interfaces that allow calling functions at different times during the component lifecycle.
+The **go-app** package provides interfaces that allow calling functions at different times during the component lifecycle.
 
 ![lifecycle](https://storage.googleapis.com/murlok-github/lifecycle.png)
 
