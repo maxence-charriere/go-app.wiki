@@ -1,1 +1,48 @@
-Work in progress.
+## Table of Contents
+
+- [Description](#description)
+- [Prevent default](#prevent-default)
+- [Get input value](#get-input-value)
+
+In some scenarios, interacting with javascript values can be a necessity. A good example is getting the value of an HTML input when the `change` event is fired.
+
+For compatibility and tooling reasons, the **go-app** package is wrapping the [syscall/js](https://golang.org/pkg/syscall/js/) package.
+
+This article contains examples of common operation involving [javascript values](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Value).
+
+## Prevent default
+
+```go
+type foo struct {
+    app.Compo
+}
+
+func (f *foo) Render() app.UI {
+    return app.Div().
+        OnChange(f.onContextMenu).
+        Body(
+            app.Text("Don't copy me!"),
+        )
+}
+
+func (f *foo) onContextMenu(src app.Value, e app.Event) {
+	e.PreventDefault()
+}
+```
+
+## Get input value
+
+```go
+type foo struct {
+    app.Compo
+}
+
+func (f *foo) Render() app.UI {
+    return app.Input().OnChange(f.onInputChange)
+}
+
+func (f *foo) onInputChange(src app.Value, e app.Event) {
+    v := src.Get("value").String()
+    fmt.Println("input value:", v)
+}
+```
