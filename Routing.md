@@ -68,7 +68,7 @@ func main() {
 }
 ```
 
-See the [component lifecycle](Components#onnav) section.
+See the [Components OnNav](Components#onnav) section.
 
 ## Routing simple UI elements
 
