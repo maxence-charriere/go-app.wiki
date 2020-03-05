@@ -12,6 +12,8 @@ This article contains examples of common operation involving [javascript values]
 
 ## Prevent default
 
+An example that prevents the context menu to pop when the user is right-clicking on a div:
+
 ```go
 type foo struct {
     app.Compo
@@ -31,6 +33,8 @@ func (f *foo) onContextMenu(src app.Value, e app.Event) {
 ```
 
 ## Get input value
+
+An example that shows how to get an input value after being changed by user interaction:
 
 ```go
 type foo struct {
