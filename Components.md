@@ -130,8 +130,58 @@ func (b *bar) Render() app.UI {
 
 ## Lifecycle
 
+Components often use other resources to represent a UI. Those resources might require to be initialized or released.
+
+The go-app package provides interfaces that allow calling functions at different times during the component lifecycle.
+
+![lifecycle](https://storage.googleapis.com/murlok-github/lifecycle.png)
+
+Implementing them in a component is a good place for initializing or free resources.
+
 ### OnMount
+
+A component is mounted when it is inserted into the webpage DOM.
+
+When the [Mounter](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Mounter) interface is implemented, the `OnMount()` method is called right after the component is mounted.
+
+```go
+type foo struct {
+    app.Compo
+}
+
+func (f *foo) OnMount() {
+    fmt.Println("component mounted")
+}
+```
 
 ### OnNav
 
+A component is navigated when a page where it is the body root is loaded, reloaded or navigated from an anchor link or an HREF change.
+
+When the Navigator interface is implemented, the `OnNav()` method is called each time the component is navigated.
+
+```go
+type foo struct {
+    app.Compo
+}
+
+func (f *foo) OnNav(u *url.URL) {
+    fmt.Println("component navigated:", u)
+}
+```
+
 ### OnDismount
+
+A component is dismounted when it is removed from the webpage DOM.
+
+When the [Dismounter](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Dismounter) interface is implemented, the `OnDismount()` method is called right after the component is dismounted.
+
+```go
+type foo struct {
+    app.Compo
+}
+
+func (f *foo) OnDismount() {
+    fmt.Println("component dismounted")
+}
+```
