@@ -30,7 +30,7 @@ The WebAssembly part is where all the UI is implemented. It is served by the ser
 GOARCH=wasm GOOS=js go build -o app.wasm
 ```
 
-Once built it must be moved in the same directory as the server.
+Once built, `app.wasm` must be moved in the same directory as the server.
 
 ```sh
 demo-server        # Server directory
