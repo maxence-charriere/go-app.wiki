@@ -49,7 +49,7 @@ go get -u github.com/agnivade/wasmbrowsertest && \
 	mv $GOPATH/bin/wasmbrowsertest $GOPATH/bin/go_js_wasm_exec
 ```
 
-`wasmbrowsertest` is a program that allows go test to be executed in [Chrome in headless mode](https://developers.google.com/web/updates/2017/04/headless-chrome).
+`wasmbrowsertest` is a program that allows go test to be executed in [Chrome with headless mode](https://developers.google.com/web/updates/2017/04/headless-chrome).
 
 Then, as for the build command, the unit test can be launched by specifying the `wasm` architecture and the `js` operating system:
 
