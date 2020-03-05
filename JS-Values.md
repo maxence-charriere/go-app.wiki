@@ -4,6 +4,8 @@
 - [Prevent default](#prevent-default)
 - [Get input value](#get-input-value)
 
+## Description
+
 In some scenarios, interacting with javascript values can be a necessity. A good example is getting the value of an HTML input when the `change` event is fired.
 
 For compatibility and tooling reasons, the **go-app** package is wrapping the [syscall/js](https://golang.org/pkg/syscall/js/) package.
