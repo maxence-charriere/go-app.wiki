@@ -1,1 +1,57 @@
-Work in progress
+## Table of Contents
+
+- [Build](#build)
+  - [Server](#server)
+  - [WebAssembly app](#webassembly-app)
+- [Unit tests](#unit-tests)
+
+## Build
+
+Having a working progressive web app built with the **go-app** package requires 2 parts to be built.
+
+![build](https://storage.googleapis.com/murlok-github/build.png)
+
+### Server
+
+The server is a classic Go program. It uses the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) to serve the WebAssembly part. It is built with the standard go build command:
+
+```sh
+go build
+```
+
+See the [HTTP Handler](HTTP-Handler) topic.
+
+### WebAssembly app
+
+The WebAssembly part is where all the UI is implemented. It is served by the server part from the `/app.wasm` path. Building this requires using the go build command while specifying the `wasm` architecture and the `js` operating system:
+
+```sh
+GOARCH=wasm GOOS=js go build -o app.wasm
+```
+
+Once built it must be moved in the same directory as the server.
+
+```sh
+demo-server        # Server directory
+├── app.wasm       # Wasm app binary
+└── demo-server    # Server binary
+```
+
+## Unit tests
+
+While unit testing the server is a standard go test command, testing the WebAssembly part requires some setup.
+
+Since it is working in a web browser, the unit tests should also occur in a browser environment. You can setup go test with wasm to run on a browser by the following command:
+
+```sh
+go get -u github.com/agnivade/wasmbrowsertest && \
+	mv $GOPATH/bin/wasmbrowsertest $GOPATH/bin/go_js_wasm_exec
+```
+
+`wasmbrowsertest` is a program that allows go test to be executed in [Chrome in headless mode](https://developers.google.com/web/updates/2017/04/headless-chrome).
+
+Then, as for the build command, the unit test can be launched by specifying the `wasm` architecture and the `js` operating system:
+
+```sh
+GOARCH=wasm GOOS=js go test
+```
