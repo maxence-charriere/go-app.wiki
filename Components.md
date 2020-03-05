@@ -42,7 +42,7 @@ func (h *hello) OnInputChange(src app.Value, e app.Event) {
 
 ## Create
 
-Creating a component is done by embedding [app.Compo](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Compo) into a struct:
+Creating a component is done by embedding [Compo](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Compo) into a struct:
 
 ```go
 type hello struct {
@@ -69,7 +69,7 @@ func (h *hello) Render() app.UI {
 }
 ```
 
-It returns an [app.UI](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#UI) element that can be either an [HTML element](Declarative-Syntax#html-elements) or another component.
+It returns an [UI](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#UI) element that can be either an [HTML element](Declarative-Syntax#html-elements) or another component.
 
 See the [Declarative Syntax](Declarative-Syntax) topic to get more info about how to shape a component.
 
