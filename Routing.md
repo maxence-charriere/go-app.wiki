@@ -38,7 +38,7 @@ func main() {
 
 Note that components are associated with a URL path. Navigating to a defined path will always load the same associated component.
 
-If a component is changing its content depending on a URL parameter, it should be initialized by implementing the OnNav method.
+If a component is changing its content depending on a URL parameter, it should be initialized by implementing the [OnNav()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Navigator) method.
 
 ```go
 type foo struct {

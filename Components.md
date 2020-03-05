@@ -158,7 +158,7 @@ func (f *foo) OnMount() {
 
 A component is navigated when a page where it is the body root is loaded, reloaded or navigated from an anchor link or an HREF change.
 
-When the Navigator interface is implemented, the `OnNav()` method is called each time the component is navigated.
+When the [Navigator](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Navigator) interface is implemented, the `OnNav()` method is called each time the component is navigated.
 
 ```go
 type foo struct {
