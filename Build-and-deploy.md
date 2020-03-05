@@ -4,6 +4,7 @@
   - [Server](#server)
   - [WebAssembly app](#webassembly-app)
 - [Unit tests](#unit-tests)
+- [Deploy](#deploy)
 
 ## Build
 
@@ -55,3 +56,13 @@ Then, as for the build command, the unit test can be launched by specifying the 
 ```sh
 GOARCH=wasm GOOS=js go test
 ```
+
+## Deploy
+
+From local machines to cloud providers, progressive web apps built with **go-app** can be deployed in multiple places. Refer to the demo examples to see how it can be done:
+
+| Sources                                                                                         | Description                                    |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [hello-local](https://github.com/maxence-charriere/go-app/tree/master/demo/hello-local)         | Hello app that runs on a local server.         |
+| [hello-docker](https://github.com/maxence-charriere/go-app/tree/master/demo/hello-docker)       | Hello app that run in a Docker container.      |
+| [hello-appengine](https://github.com/maxence-charriere/go-app/tree/master/demo/hello-appengine) | Hello app that run on Google Cloud App Engine. |
