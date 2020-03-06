@@ -65,7 +65,7 @@ type HTMLDiv interface {
 
 ### Create
 
-An HTML element can be created by calling a function named after its name:
+Creating an HTML element is done by calling a function named after its name:
 
 ```go
 div := app.Div()
@@ -79,7 +79,7 @@ Element interfaces provide methods to set their attributes:
 div := app.Div().Class("my-class")
 ```
 
-Multiple attributes can be set by using the chaining mechanism:
+Multiple attributes are set by using the chaining mechanism:
 
 ```go
 div := app.Div().
@@ -89,7 +89,7 @@ div := app.Div().
 
 ### Style
 
-Style is an attribute that sets the element style with CSS. It is set by calling the `Style()` method with a CSS property name and value.
+Style is an attribute that sets the element style with CSS. Use the `Style()` method with a CSS property name and value to style the HTML element.
 
 ```go
 div := app.Div().Style("width", "400px")
@@ -112,7 +112,7 @@ div := app.Div().
 func(src app.Value, e app.Event)
 ```
 
-Like attributes, element interfaces provide methods to attach event handlers to the events it generates:
+Like attributes, element interfaces provide methods to bind event handlers to given events:
 
 ```go
 onClick := func(src app.Value, e app.Event) {
@@ -150,7 +150,7 @@ br := app.Br()
 
 ### Text
 
-Text represents simple HTML text. It is created by calling the [Text()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Text) function:
+Text represents simple HTML text. They are created by calling the [Text()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Text) function:
 
 ```go
 text := app.Text("hello world")
@@ -168,11 +168,11 @@ svg := app.Raw(`
 `)
 ```
 
-Be aware that using this function is unsafe since there is no check on HTML construct or format.
+Be aware that using this function is **unsafe** since there is no check on HTML construct or format.
 
 ## Components
 
-[Components](Components) are structs that let you split the UI into independent and reusable pieces. They implement the [Composer](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Composer) interface and can be embedded within a standard HTML element:
+[Components](Components) are structs that let you split the UI into independent and reusable pieces. They can be embedded within a standard HTML element:
 
 ```go
 // bar component
@@ -195,7 +195,7 @@ func fooBar() app.UI {
 
 ## Condition
 
-[Condition](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Condition) is a construct that selects the UI elements that satisfy a condition. It is created by calling the [If()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#If) function.
+A [Condition](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Condition) is a construct that selects the UI elements that satisfy a condition. They are created by calling the [If()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#If) function.
 
 ### If
 
@@ -264,7 +264,7 @@ div := app.Div().Body(
 
 ## Range
 
-Range represents a [range loop](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#RangeLoop) that shows UI elements generated from a slice or map. It is created by calling the [Range()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Range) function.
+Range represents a [range loop](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#RangeLoop) that shows UI elements generated from a slice or map. They are created by calling the [Range()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Range) function.
 
 ### Slice
 
