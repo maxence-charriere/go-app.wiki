@@ -88,9 +88,9 @@ func (h *hello) OnInputChange(src app.Value, e app.Event) {
 }
 ```
 
-At each change, the input value is assigned to the component `name` field.
+At each change, the input value is assigned to the component `name` field. 
 
-At this point, the UI does not change yet.
+Changing the value of a variable used in the `Render()` method does not update the UI.
 
 The way to tell the browser that the component appearance has to be updated is by calling the [Compo.Update()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Compo.Update) method:
 
