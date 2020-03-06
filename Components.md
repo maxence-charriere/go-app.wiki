@@ -71,7 +71,7 @@ func (h *hello) Render() app.UI {
 
 It returns an [UI](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#UI) element that can be either an [HTML element](Declarative-Syntax#html-elements) or another component.
 
-See the [Declarative Syntax](Declarative-Syntax) topic to get more info about how to shape a component.
+See the [Declarative Syntax](Declarative-Syntax) topic for more info about how to shape a component.
 
 ## Update
 
@@ -90,13 +90,15 @@ func (h *hello) OnInputChange(src app.Value, e app.Event) {
 
 At each change, the input value is assigned to the component `name` field.
 
+At this point, the UI does not change yet.
+
 The way to tell the browser that the component appearance has to be updated is by calling the [Compo.Update()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Compo.Update) method:
 
 ```go
 h.Update()
 ```
 
-Under the hood, the update method creates a new state that is compared to the current one. It then performs a diff and updates only the HTML nodes where differences are found.
+Under the hood, the update method creates a new state that is compared to the current one. Then it performs a diff and updates only the HTML nodes where differences are found.
 
 ## Composing Components
 
