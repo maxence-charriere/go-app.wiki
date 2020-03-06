@@ -24,7 +24,7 @@ See the [HTTP Handler](HTTP-Handler) topic.
 
 ### WebAssembly app
 
-The WebAssembly part is where all the UI is implemented. It is served by the server part from the `/app.wasm` endpoint. Building this requires using the go build command while specifying the `wasm` architecture and the `js` operating system:
+The WebAssembly app part is where all the UI is implemented. It is served by the server part from the `/app.wasm` endpoint. Building this requires using the go build command while specifying the `wasm` architecture and the `js` operating system:
 
 ```sh
 GOARCH=wasm GOOS=js go build -o app.wasm
