@@ -23,17 +23,7 @@
 
 Writing components requires to describe how the UI looks like.
 
-In the previous version of this package, this was done by writing HTML code as templated strings where Go code was called by hidden mechanisms.
-
-While it was working well, it had some drawback related to HTML written in Go strings:
-
-- No linter
-- No code format
-- No code editor auto-complete
-
-The result was that it was easy to make mistakes when writing HTML.
-
-**go-app** now provides interfaces and functions based on HTML elements. By using a chaining mechanism and the Go syntax, writing a UI is now done in a declarative fashion, without using another language.
+**go-app** provides interfaces and functions that are based on HTML elements. By using a chaining mechanism and the Go syntax, writing a UI is done in a declarative fashion, without using another language.
 
 Here is an example that describes a title and its text:
 
