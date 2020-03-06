@@ -42,7 +42,7 @@ demo-server        # Server directory
 
 While unit testing the server is a standard go test command, testing the WebAssembly part requires some setup.
 
-Since the app is working on a web browser, the unit tests should run in a similar environment. You can setup go test with wasm to run on a browser by the following command:
+Since the app is working on a web browser, the unit tests should run in a similar environment. Set up WebAssembly go test to run in the browser with the following command:
 
 ```sh
 go get -u github.com/agnivade/wasmbrowsertest && \
