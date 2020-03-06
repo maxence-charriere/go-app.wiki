@@ -14,7 +14,7 @@ Having a working progressive web app built with the **go-app** package requires 
 
 ### Server
 
-The server is a classic Go program. It uses the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) to serve the WebAssembly part. It is built with the standard go build command:
+The server is a classic Go program. It uses the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) to serve the WebAssembly part. It is built with the standard `go build` command:
 
 ```sh
 go build
@@ -40,7 +40,7 @@ demo-server        # Server directory
 
 ## Unit tests
 
-While unit testing the server is a standard go test command, testing the WebAssembly part requires some setup.
+While unit testing the server is a standard `go test` command, testing the WebAssembly part requires some setup.
 
 Since the app is working on a web browser, the unit tests should run in a similar environment. Set up WebAssembly `go test` to run in the browser with the following command:
 
