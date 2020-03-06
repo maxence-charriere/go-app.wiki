@@ -130,7 +130,7 @@ Defining a version is done depending on the situation:
     }
   ```
 
-  Note that if you update the application, you must also relaunch the server in order to see the changes in the browser.
+  Note that if you update the wasm application, you must also relaunch the server in order to see the changes in the browser.
 
 - **Online deployment:** The version should be set in order to avoid that the browser continuously makes updates when there are multiple instances serving the app.
 
