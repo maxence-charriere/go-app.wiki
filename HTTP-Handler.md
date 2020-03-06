@@ -24,7 +24,7 @@ The handler also provides offline mode. It can be used to build servers and clou
 
 ## Usage
 
-The HTTP handler is implemented in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) struct. All its fields are about set up app data such as:
+The HTTP handler is implemented in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) struct. All its fields are about setting up app data such as:
 
 - Title
 - Metadata
@@ -68,7 +68,7 @@ if err != nil {
 
 Statics resources are resources such as CSS files, JavaScript files, images, sounds and so on.
 
-They must be located in a directory named `web` at the same location as the server binary. For security reasons, the app.Handler only serves static files from within the web directory.
+They must be located in a directory named `web` at the same location as the server binary. For security reasons, the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) only serves static files from within the web directory.
 
 ```sh
 cmd/luck-server     # Server directory
