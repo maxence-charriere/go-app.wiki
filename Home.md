@@ -9,7 +9,7 @@ Welcome to the **go-app** wiki, a collection of information about how to build a
 ## Install
 
 ```sh
-go get -u -v github.com/maxence-charriere/go-app/pkg/app
+go get -u -v github.com/maxence-charriere/go-app
 ```
 
 ## Commands
