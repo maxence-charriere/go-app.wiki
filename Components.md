@@ -42,7 +42,7 @@ func (h *hello) OnInputChange(src app.Value, e app.Event) {
 
 ## Create
 
-Creating a component is done by embedding [Compo](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Compo) into a struct:
+Creating a component is done by embedding [Compo](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Compo) into a struct:
 
 ```go
 type hello struct {
@@ -69,7 +69,7 @@ func (h *hello) Render() app.UI {
 }
 ```
 
-It returns an [UI](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#UI) element that can be either an [HTML element](Declarative-Syntax#html-elements) or another component.
+It returns an [UI](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#UI) element that can be either an [HTML element](Declarative-Syntax#html-elements) or another component.
 
 See the [Declarative Syntax](Declarative-Syntax) topic for more info about how to shape a component.
 
@@ -92,7 +92,7 @@ At each change, the input value is assigned to the component `name` field.
 
 Changing the value of a variable used in the `Render()` method does not update the UI.
 
-The way to tell the browser that the component appearance has to be updated is by calling the [Compo.Update()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Compo.Update) method:
+The way to tell the browser that the component appearance has to be updated is by calling the [Compo.Update()](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Compo.Update) method:
 
 ```go
 h.Update()
@@ -144,7 +144,7 @@ Implementing them in a component is a good place for initializing or free resour
 
 A component is mounted when it is inserted into the webpage DOM.
 
-When the [Mounter](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Mounter) interface is implemented, the `OnMount()` method is called right after the component is mounted.
+When the [Mounter](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Mounter) interface is implemented, the `OnMount()` method is called right after the component is mounted.
 
 ```go
 type foo struct {
@@ -160,7 +160,7 @@ func (f *foo) OnMount() {
 
 A component is navigated when a page where it is the body root is loaded, reloaded or navigated from an anchor link or an HREF change.
 
-When the [Navigator](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Navigator) interface is implemented, the `OnNav()` method is called each time the component is navigated.
+When the [Navigator](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Navigator) interface is implemented, the `OnNav()` method is called each time the component is navigated.
 
 ```go
 type foo struct {
@@ -176,7 +176,7 @@ func (f *foo) OnNav(u *url.URL) {
 
 A component is dismounted when it is removed from the webpage DOM.
 
-When the [Dismounter](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Dismounter) interface is implemented, the `OnDismount()` method is called right after the component is dismounted.
+When the [Dismounter](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Dismounter) interface is implemented, the `OnDismount()` method is called right after the component is dismounted.
 
 ```go
 type foo struct {

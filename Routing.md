@@ -10,7 +10,7 @@ Progressive web apps created with the **go-app** package are working as a [singl
 
 At first navigation, the app is loaded in the browser. Then, each time a new page is requested, the request is intercepted and the UI elements that match the new page URL are loaded.
 
-Routing UI elements from a URL can be done by using the [Route()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Route) function.
+Routing UI elements from a URL can be done by using the [Route()](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Route) function.
 
 ```go
 func Route(path string, n UI)
@@ -38,7 +38,7 @@ func main() {
 
 Note that components are associated with a URL path. Navigating to a defined path will always load the same associated component.
 
-If a component is changing its content depending on a URL parameter, it should be initialized by implementing the [OnNav()](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Navigator) method.
+If a component is changing its content depending on a URL parameter, it should be initialized by implementing the [OnNav()](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Navigator) method.
 
 ```go
 type foo struct {

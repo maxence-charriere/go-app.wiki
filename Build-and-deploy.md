@@ -14,7 +14,7 @@ Having a working progressive web app built with the **go-app** package requires 
 
 ### Server
 
-The server is a classic Go program. It uses the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) to serve the WebAssembly part. It is built with the standard `go build` command:
+The server is a classic Go program. It uses the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Handler) to serve the WebAssembly part. It is built with the standard `go build` command:
 
 ```sh
 go build

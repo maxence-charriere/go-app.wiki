@@ -24,7 +24,7 @@ The handler also provides offline mode. It can be used to build servers and clou
 
 ## Usage
 
-The HTTP handler is implemented in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) struct. All its fields are about setting up app data such as:
+The HTTP handler is implemented in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Handler) struct. All its fields are about setting up app data such as:
 
 - Title
 - Metadata
@@ -68,7 +68,7 @@ if err != nil {
 
 Statics resources are resources such as CSS files, JavaScript files, images, sounds and so on.
 
-They must be located in a directory named `web` at the same location as the server binary. For security reasons, the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) only serves static files from within the web directory.
+They must be located in a directory named `web` at the same location as the server binary. For security reasons, the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Handler) only serves static files from within the web directory.
 
 ```sh
 cmd/luck-server     # Server directory
@@ -84,7 +84,7 @@ cmd/luck-server     # Server directory
 
 [CSS](https://en.wikipedia.org/wiki/Cascading_Style_Sheets) files are file containing styles to shape the look of the progressive web app.
 
-In addition to being located in the web directory, they must be referenced in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler) in order to have their styles available within the app.
+In addition to being located in the web directory, they must be referenced in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Handler) in order to have their styles available within the app.
 
 Example of a CSS file named `web/luck.css`:
 
@@ -100,7 +100,7 @@ h := &app.Handler{
 
 Even if this package is about using Go rather than JavaScript, there are still some use cases where JS might still be required.
 
-Like CSS files, JavaScript files must also be located in the web directory and referenced in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Handler).
+Like CSS files, JavaScript files must also be located in the web directory and referenced in the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Handler).
 
 Example of a JavaScript file named `web/luck.js`:
 

@@ -10,7 +10,7 @@ In some scenarios, interacting with javascript values can be a necessity. A good
 
 For compatibility and tooling reasons, the **go-app** package is wrapping the [syscall/js](https://golang.org/pkg/syscall/js/) package.
 
-This article contains examples of common operation involving [javascript values](https://pkg.go.dev/github.com/maxence-charriere/go-app/pkg/app#Value).
+This article contains examples of common operation involving [javascript values](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Value).
 
 ## Prevent default
 
