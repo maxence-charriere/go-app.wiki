@@ -61,8 +61,8 @@ GOARCH=wasm GOOS=js go test
 
 From local machines to cloud providers, progressive web apps built with **go-app** can be deployed in multiple places. Refer to the demo examples to see how it can be done:
 
-| Sources                                                                                         | Description                                    |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| [hello-local](https://github.com/maxence-charriere/go-app/tree/master/demo/hello-local)         | Hello app that runs on a local server.         |
-| [hello-docker](https://github.com/maxence-charriere/go-app/tree/master/demo/hello-docker)       | Hello app that run in a Docker container.      |
-| [hello-appengine](https://github.com/maxence-charriere/go-app/tree/master/demo/hello-appengine) | Hello app that run on Google Cloud App Engine. |
+| Sources                                                                                   | Description                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------- |
+| [hello](https://github.com/maxence-charriere/go-app-demo/tree/master/hello)               | Hello app.                                |
+| [hello-local](https://github.com/maxence-charriere/go-app-demo/tree/master/hello-local)   | Hello app that runs on a local server.    |
+| [hello-docker](https://github.com/maxence-charriere/go-app-demo/tree/master/hello-docker) | Hello app that run in a Docker container. |
