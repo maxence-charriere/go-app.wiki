@@ -9,6 +9,10 @@ Welcome to the **go-app** wiki, a collection of information about how to build a
 ## Install
 
 ```sh
+# Init go module (if not initialized):
+go mod init
+
+# Get package:
 go get -u -v github.com/maxence-charriere/go-app/v6
 ```
 
