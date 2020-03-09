@@ -18,6 +18,7 @@
 - [Range](#range)
   - [Slice](#slice)
   - [Map](#map)
+- [Context menu](#context-menu)
 
 ## Description
 
@@ -308,5 +309,29 @@ ul := app.Ul().Body(
             app.Text(s),
         )
     }),
+)
+```
+
+## Context menu
+
+**go-app** package provides a built-in context menu.
+
+![context menu](https://storage.googleapis.com/murlok-github/context-menu.png)
+
+It is created by calling the [NewContextMenu()](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#NewContextMenu) function with a list of [MenuItem](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#MenuItem). Here is an example that displays a context menu with 2 items and a separator:
+
+```go
+app.NewContextMenu(
+    app.MenuItem().
+        Label("item 1").
+        OnClick(func(src app.Value, e app.Event) {
+            fmt.Println("item 1 clicked")
+        }),
+    app.MenuItem().Separator(),
+    app.MenuItem().
+        Label("item 2").
+        OnClick(func(src app.Value, e app.Event) {
+            fmt.Println("item 2 clicked")
+        }),
 )
 ```
