@@ -30,7 +30,7 @@ The WebAssembly app part is where all the UI is implemented. It is served by the
 GOARCH=wasm GOOS=js go build -o app.wasm
 ```
 
-Once built, `app.wasm` must be moved in the root directory that is by default the one that contains the server binary.
+Once built, `app.wasm` must be moved in the **root directory** that is by default the one that contains the server binary.
 
 ```sh
 demo-server        # Server directory
