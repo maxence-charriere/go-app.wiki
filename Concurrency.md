@@ -1,4 +1,4 @@
-[go-app](https://github.com/maxence-charriere/go-app) and all [event handlers](https://github.com/maxence-charriere/go-app/wiki/Declarative-Syntax#event-handlers) registered from HTML elements are executed on the main goroutine.
+[go-app](https://github.com/maxence-charriere/go-app) and all [event handlers](https://github.com/maxence-charriere/go-app/wiki/Declarative-Syntax#event-handlers) registered from HTML elements are executed on the **main goroutine** (Also refered as the UI goroutine).
 
 ## Event handlers and blocking calls
 
