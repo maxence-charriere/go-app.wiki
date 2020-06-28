@@ -29,7 +29,7 @@ func (f *foo) Render() app.UI {
         )
 }
 
-func (f *foo) onContextMenu(src app.Value, e app.Event) {
+func (f *foo) onContextMenu(ctx app.Context, e app.Event) {
 	e.PreventDefault()
 }
 ```
@@ -47,8 +47,8 @@ func (f *foo) Render() app.UI {
     return app.Input().OnChange(f.onInputChange)
 }
 
-func (f *foo) onInputChange(src app.Value, e app.Event) {
-    v := src.Get("value").String()
+func (f *foo) onInputChange(ctx app.Context, e app.Event) {
+    v := ctx.JSSrc().Get("value").String()
     fmt.Println("input value:", v)
 }
 ```

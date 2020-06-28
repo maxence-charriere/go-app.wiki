@@ -46,7 +46,7 @@ type foo struct {
     bar string
 }
 
-func (f *foo) OnNav(u *url.URL) {
+func (f *foo) OnNav(ctx app.Context, u *url.URL) {
     bar := u.Query().Get("bar")
     if bar == "" {
         bar = "bar"

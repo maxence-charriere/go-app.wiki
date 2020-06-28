@@ -65,43 +65,33 @@ if err != nil {
 }
 ```
 
-## Root directory
+## Web directory
 
-The root directory is the directory used by the handler to serve files such as WebAssembly binary and static resources.
+The web directory is the directory used to store static resources such as `app.wasm`, styles, scripts, and images.
+
+By default, it is located by the side of the server binary:
 
 ```sh
-ROOT_DIR
-├── app.wasm
+.
+├── server
 └── web
+    ├── app.wasm
     └── Static resources...
 ```
 
-By default set as the directory where the server binary is located, it can be changed to:
-
-- Another local location.
-- A cloud storage bucket such as [Amazon S3](https://aws.amazon.com/s3/) or [Google Cloud Storage](https://cloud.google.com/storage), which is very useful in a scenario where a PWA is deployed on a cloud function to reduce function counter.
+It can be changed to be on a cloud storage bucket such as [Amazon S3](https://aws.amazon.com/s3/) or [Google Cloud Storage](https://cloud.google.com/storage), which is very useful in a scenario where a PWA is deployed on a cloud function to reduce function counter:
 
 ```go
 h := app.Handler{
-    RootDir: "CUSTOM_LOCATION",
+    Resources: app.RemoteBucket("BUCKET_URL"),
 }
 ```
 
 ## Static resources
 
-Statics resources are resources such as CSS files, JavaScript files, images, sounds and so on.
+Statics resources are resources such as wasm binary, CSS files, JavaScript files, images, sounds and so on. They must be located in the web directory.
 
-They must be located in a directory named `web` in the [root directory](#root-directory). For security reasons, the [Handler](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Handler) only serves static files from within the web directory.
-
-```sh
-cmd/luck-server     # Root directory
-├── app.wasm        # App binary:      Accessible from /app.wasm
-├── luck-server     # Server binary:   Not accessible
-├── main.go         # Server source:   Not accessible
-└── web             # Web directory:   Where static resources must be located
-    ├── icon.png    # Image:           Accessible from /web/icon.png
-    └── luck.css    # CSS file:        Accessible from /web/luck.css
-```
+When referenced, they relative URL must be prefixed by `"/web/"`.
 
 ### CSS
 

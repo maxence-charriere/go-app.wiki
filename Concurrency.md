@@ -7,7 +7,7 @@ Apps often require to perform requests to an API. Those requests are blocking op
 Performing blocking operations directly in [event handlers](https://github.com/maxence-charriere/go-app/wiki/Declarative-Syntax#event-handlers) may result in unresponsiveness in the UI. **Those should be performed in another goroutine**.
 
 ```go
-func (c *myCompo) OnClick(s app.Value, e app.Event) {
+func (c *myCompo) OnClick(ctx app.Context, e app.Event) {
     go func() {
         // Blocking operations...
     }()

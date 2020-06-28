@@ -34,8 +34,8 @@ func (h *hello) Render() app.UI {
     )
 }
 
-func (h *hello) OnInputChange(src app.Value, e app.Event) {
-    h.name = src.Get("value").String()
+func (h *hello) OnInputChange(ctx app.Context, e app.Event) {
+    h.name = ctx.JSSrc().Get("value").String()
     h.Update()
 }
 ```
@@ -82,8 +82,8 @@ In the hello world example above, the rendering uses the `name` component field 
 It also set up an event handler that is called when the input change:
 
 ```go
-func (h *hello) OnInputChange(src app.Value, e app.Event) {
-    h.name = src.Get("value").String()
+func (h *hello) OnInputChange(ctx app.Context, e app.Event) {
+    h.name = ctx.JSSrc().Get("value").String()
     h.Update()
 }
 ```
@@ -151,7 +151,7 @@ type foo struct {
     app.Compo
 }
 
-func (f *foo) OnMount() {
+func (f *foo) OnMount(ctx app.Context) {
     fmt.Println("component mounted")
 }
 ```
@@ -167,7 +167,7 @@ type foo struct {
     app.Compo
 }
 
-func (f *foo) OnNav(u *url.URL) {
+func (f *foo) OnNav(ctx app.Context, u *url.URL) {
     fmt.Println("component navigated:", u)
 }
 ```

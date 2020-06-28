@@ -110,20 +110,29 @@ div := app.Div().
 [Event handlers](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#EventHandler) are functions that are called when an HTML event occurs. They must have the following signature:
 
 ```go
-func(src app.Value, e app.Event)
+func(ctx app.Context, e app.Event)
 ```
 
 Like attributes, element interfaces provide methods to bind event handlers to given events:
 
 ```go
-onClick := func(src app.Value, e app.Event) {
+onClick := func(ctx app.Context, e app.Event) {
     fmt.Println("onClick is called")
 }
 
 div := app.Div().OnClick(onClick)
 ```
 
-Note that [Value](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Value) and [Event](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Event) are JavaScript objects wrapped in Go interfaces. See the [JS Values topic](JS-Values) to know more about it.
+[Context](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Context) is a context that can be used with any function accepting a [context.Context](https://golang.org/pkg/context/#Context). It is cancelled when the source of the event is dismounted. Source element value can be retrieved by the JSSrc method:
+
+```go
+onChange := func(ctx app.Context, e app.Event) {
+    v := ctx.JSSrc().Get("value")
+}
+
+```
+
+`ctx.JSSrc()` and [Event](https://pkg.go.dev/github.com/maxence-charriere/go-app/v6/pkg/app#Event) are JavaScript objects wrapped in Go interfaces. See the [JS Values topic](JS-Values) to know more about it.
 
 ### Standard elements
 
