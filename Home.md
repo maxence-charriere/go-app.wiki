@@ -13,7 +13,7 @@ Welcome to the **go-app** wiki, a collection of information about how to build a
 go mod init
 
 # Get package:
-go get -u -v github.com/maxence-charriere/go-app/v6
+go get -u -v github.com/maxence-charriere/go-app/v7
 ```
 
 ## Commands
